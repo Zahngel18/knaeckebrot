@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0b14">
-<title>Spieleabend 🎲 – Knäckebrot & Niveaulimbo</title>
+<title>Spieleabend 🎲 – Mini-Games für die Runde</title>
 <meta property="og:title" content="Spieleabend 🎲">
-<meta property="og:description" content="Knäckebrot oder Niveaulimbo – Handy raus, Spiel wählen, los.">
+<meta property="og:description" content="Knäckebrot, Niveaulimbo oder Tic Tac Tschüss – Handy raus, Spiel wählen, los.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
 <script>
 /* Knäckebrot lag früher hier im Hauptordner. Alte Links und die VAMOS-Einbettung
@@ -107,12 +107,25 @@
   .tc u{text-decoration:none; display:inline-block; width:34px; border-bottom:2px solid currentColor; transform:translateY(-2px);}
   .tc small{position:absolute; left:8px; bottom:7px; font-size:.5rem; opacity:.55; letter-spacing:.06em;}
 
+  /* Tic Tac Tschüss: Nachtblau mit Cyan/Orange + Mini-Spielfeld */
+  .tt{background:radial-gradient(120% 120% at 85% 0%, rgba(56,225,255,.38) 0%, #121a3f 55%, #0b0f24 100%);}
+  .tt .title span{color:#ff8a3d;}
+  .tt .go{background:#38e1ff; color:#03242e; box-shadow:0 3px 0 #0b86a8;}
+  .tb{position:absolute; left:14px; top:2px; width:126px; height:126px; overflow:visible;}
+  .tb rect{fill:rgba(255,255,255,.08);}
+  .tb .x{stroke:#38e1ff; stroke-width:6; stroke-linecap:round; fill:none; filter:drop-shadow(0 0 4px rgba(56,225,255,.6));}
+  .tb .o{stroke:#ff8a3d; stroke-width:6; fill:none; filter:drop-shadow(0 0 4px rgba(255,138,61,.6));}
+  .tb .fade{opacity:.35;}
+  .tt .wave{position:absolute; left:40px; top:-4px; font-size:1.05rem; transform-origin:70% 80%;}
+
   @media (max-width:380px){
     .art{width:118px; height:106px;}
     .fan{transform:scale(.78);}
   }
   @media (prefers-reduced-motion:no-preference){
-    .pc,.tc,.bread{animation:bob 5s ease-in-out infinite;}
+    .pc,.tc,.bread,.tb{animation:bob 5s ease-in-out infinite;}
+    .tt .wave{animation:wave 1.6s ease-in-out infinite;}
+    @keyframes wave{0%,60%,100%{rotate:0deg;} 15%{rotate:20deg;} 30%{rotate:-10deg;} 45%{rotate:14deg;}}
     .kb .c2,.tc.a{animation-delay:-1.6s;} .kb .c3,.bread{animation-delay:-3.1s;}
     @keyframes bob{50%{translate:0 -4px;}}
   }
@@ -175,6 +188,27 @@
     <span class="go">Spielen →</span>
   </a>
 
+  <a class="game tt" href="tictactschuess/" aria-label="Tic Tac Tschüss spielen">
+    <span class="resume" id="res-tt"><i></i><span></span></span>
+    <h2 class="title">Tic Tac <span>Tschüss</span></h2>
+    <div class="art" aria-hidden="true"><div class="fan">
+      <svg class="tb" viewBox="0 0 126 126">
+        <rect x="0" y="0" width="38" height="38" rx="9"/><rect x="44" y="0" width="38" height="38" rx="9"/><rect x="88" y="0" width="38" height="38" rx="9"/>
+        <rect x="0" y="44" width="38" height="38" rx="9"/><rect x="44" y="44" width="38" height="38" rx="9"/><rect x="88" y="44" width="38" height="38" rx="9"/>
+        <rect x="0" y="88" width="38" height="38" rx="9"/><rect x="44" y="88" width="38" height="38" rx="9"/><rect x="88" y="88" width="38" height="38" rx="9"/>
+        <path class="x fade" d="M9 9L29 29M29 9L9 29"/>
+        <path class="x" d="M97 9L117 29M117 9L97 29"/>
+        <path class="x" d="M97 97L117 117M117 97L97 117"/>
+        <circle class="o" cx="63" cy="63" r="10.5"/>
+        <circle class="o" cx="19" cy="107" r="10.5"/>
+      </svg>
+      <span class="wave">👋</span>
+    </div></div>
+    <p class="desc">Tic Tac Toe ohne Unentschieden: Setzt du dein viertes Zeichen, verschwindet dein ältestes.</p>
+    <div class="chips"><span class="chip">2 Spieler + Zuschauer</span><span class="chip">Bot dabei</span></div>
+    <span class="go">Spielen →</span>
+  </a>
+
   <div class="share">
     <button class="btn" id="btn-share">📲 Link teilen</button>
     <button class="btn qrb" id="btn-qr" aria-expanded="false" aria-controls="qrbox">QR</button>
@@ -210,7 +244,7 @@ function openRound(prefix, ended){
   if(l && l.code && Date.now()-l.t<FRESH) return {code:l.code, host:false};
   return null;
 }
-[["kb","end","res-kb"],["nl","closed","res-nl"]].forEach(([p,ended,id])=>{
+[["kb","end","res-kb"],["nl","closed","res-nl"],["ttt","closed","res-tt"]].forEach(([p,ended,id])=>{
   const r=openRound(p,ended); if(!r) return;
   const el=$(id); el.classList.add("on");
   el.querySelector("span").textContent=(r.host?"Deine Runde ":"Runde ")+r.code+" läuft noch";
@@ -218,7 +252,7 @@ function openRound(prefix, ended){
 
 $("btn-share").onclick=async()=>{
   if(navigator.share){
-    try{ await navigator.share({title:"Spieleabend 🎲", text:"Komm rein – Knäckebrot oder Niveaulimbo:", url:HUB_URL}); return; }
+    try{ await navigator.share({title:"Spieleabend 🎲", text:"Komm rein – such dir ein Spiel aus:", url:HUB_URL}); return; }
     catch(e){ if(e && e.name==="AbortError") return; }
   }
   try{ await navigator.clipboard.writeText(HUB_URL); toast("Link kopiert ✔"); }

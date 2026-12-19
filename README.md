@@ -8,6 +8,7 @@ Kleine Online-Spiele für die Runde am Tisch – jeder spielt auf dem eigenen Ha
 |---|---|---|
 | 🍞 **Knäckebrot** (Shithead) – 2 bis 12 Spieler | https://zahngel18.github.io/knaeckebrot/knaeckebrot/ | `knaeckebrot/` |
 | 😈 **Niveaulimbo** – Lückentext-Partyspiel mit schwarzem Humor, ab 3 Spielern | https://zahngel18.github.io/knaeckebrot/niveaulimbo/ | `niveaulimbo/` |
+| ❌⭕ **Tic Tac Tschüss** – Tic Tac Toe, bei dem dein ältestes Zeichen verschwindet | https://zahngel18.github.io/knaeckebrot/tictactschuess/ | `tictactschuess/` |
 
 Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name=…&uid=…`) leitet die Startseite automatisch ins Spiel weiter.
 
@@ -23,6 +24,13 @@ Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name
 - Jede Runde ist jemand Boss, liest die Frage vor und krönt die beste (schlimmste) Antwortkarte
 - In der Lobby: Punkte zum Sieg, „Kollege Zufall" als blinder Mitspieler, eigene Karten für Insider, das „Abgrund-Paket" mit den wirklich finsteren Karten und „Persönlich werden" – Karten mit den Namen der Mitspieler
 - Karten stehen in `niveaulimbo/karten.js` und lassen sich dort einfach ergänzen
+
+## Tic Tac Tschüss
+
+- Jeder hat höchstens drei Zeichen auf dem Feld – setzt du dein viertes, verschwindet dein ältestes (es wird vorher blass und winkt 👋). Remis nur bei dreifacher Stellungswiederholung
+- Online-Raum per Link/QR: immer zwei spielen, der Rest schaut zu – wer gewinnt, bleibt drin, der Herausforderer fängt an
+- Auf einem Handy: zu zweit oder gegen den Bot (Leicht, Mittel, Profi). Der Profi-Bot rechnet das Spiel komplett durch (~128.000 Stellungen) und spielt perfekt
+- Fun Fact aus der Analyse: Wer anfängt, kann den Sieg erzwingen – mit dem ersten Zug in die Mitte einer Seite
 
 ## Neues Spiel hinzufügen
 
