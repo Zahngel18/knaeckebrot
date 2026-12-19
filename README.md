@@ -2,10 +2,14 @@
 
 Kleine Online-Spiele für die Runde am Tisch – jeder spielt auf dem eigenen Handy, verbunden über einen Raum-Code oder einen geteilten Link. Kein Server, kein Login: jedes Spiel ist eine statische Seite auf GitHub Pages.
 
+**Startseite mit allen Spielen:** https://zahngel18.github.io/knaeckebrot/ – zum Teilen gibt es dort „Link teilen" und einen QR-Code.
+
 | Spiel | Link | Ordner |
 |---|---|---|
-| 🍞 **Knäckebrot** (Shithead) – 2 bis 12 Spieler | https://zahngel18.github.io/knaeckebrot/ | `/` |
+| 🍞 **Knäckebrot** (Shithead) – 2 bis 12 Spieler | https://zahngel18.github.io/knaeckebrot/knaeckebrot/ | `knaeckebrot/` |
 | 😈 **Niveaulimbo** – Lückentext-Partyspiel mit schwarzem Humor, ab 3 Spielern | https://zahngel18.github.io/knaeckebrot/niveaulimbo/ | `niveaulimbo/` |
+
+Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name=…&uid=…`) leitet die Startseite automatisch ins Spiel weiter.
 
 ## Knäckebrot
 
@@ -22,4 +26,4 @@ Kleine Online-Spiele für die Runde am Tisch – jeder spielt auf dem eigenen Ha
 
 ## Neues Spiel hinzufügen
 
-Eigener Ordner mit einer `index.html`, gemeinsame Bibliotheken liegen in `vendor/`. Alles auf `main` wird automatisch nach GitHub Pages veröffentlicht.
+Eigener Ordner mit einer `index.html`, gemeinsame Bibliotheken liegen in `vendor/`. Auf der Startseite (`index.html` im Hauptordner) eine Kachel ergänzen und im Spiel einen Link `../` „← Alle Spiele" einbauen. Alles auf `main` wird automatisch nach GitHub Pages veröffentlicht.
