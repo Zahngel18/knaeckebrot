@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0b14">
+<meta name="theme-color" content="#ffcf4a">
 <title>Spieleabend 🎲 – Mini-Games für die Runde</title>
 <meta property="og:title" content="Spieleabend 🎲">
 <meta property="og:description" content="Knäckebrot, Niveaulimbo oder Tic Tac Tschüss – Handy raus, Spiel wählen, los.">
@@ -17,138 +17,96 @@
 })();
 </script>
 <style>
-  :root{
-    --bg:#0e0b14; --txt:#f6f3fb; --dim:rgba(246,243,251,.62); --faint:rgba(246,243,251,.38);
-    --line:rgba(255,255,255,.12); --panel:rgba(255,255,255,.06);
-    --felt:#1a6b3a; --felt2:#0f3d24; --gold:#f5c542;
-    --pink:#ff3d8b; --pinkd:#b3175a; --violet:#1d1431; --yellow:#ffe45c;
-  }
+  @font-face{font-family:"Bagel"; src:url(vendor/fonts/bagel-fat-one.woff2) format("woff2"); font-display:block;}
+  @font-face{font-family:"Anton"; src:url(vendor/fonts/anton.woff2) format("woff2"); font-display:block;}
+  :root{--bg:#ffcf4a; --bg2:#f2b92b; --ink:#2b1a10; --dim:#6b4a1c;}
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0;}
   body{
     font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-    background:var(--bg); color:var(--txt); min-height:100dvh;
+    background:var(--bg); color:var(--ink); min-height:100dvh; overflow-x:hidden;
     -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
-  }
-  body::before{
-    content:""; position:fixed; inset:0; z-index:-1;
-    background:
-      radial-gradient(90% 45% at 0% 0%, rgba(26,107,58,.45), transparent 65%),
-      radial-gradient(90% 45% at 100% 100%, rgba(255,61,139,.30), transparent 65%),
-      var(--bg);
   }
   .wrap{
     width:100%; max-width:560px; margin:0 auto; min-height:100dvh;
-    padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
-    display:flex; flex-direction:column; gap:16px;
+    padding:calc(20px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; gap:22px;
   }
+  header{position:relative; padding:4px 4px 0;}
+  h1{font-family:"Bagel",ui-rounded,sans-serif; font-weight:400; font-size:clamp(2.9rem,15.200vw,5.2rem); line-height:.9; margin:0 0 12px; letter-spacing:-.02em;}
+  .lead{margin:0; padding-right:84px; text-wrap:balance; color:var(--dim); font-size:1.02rem; font-weight:650; line-height:1.35;}
+  .dice{position:absolute; right:4px; bottom:-10px; width:58px; height:58px; transform:rotate(14deg);}
 
-  header{padding:6px 2px 2px;}
-  .kicker{font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); font-weight:800;}
-  h1{font-size:2.3rem; line-height:1.02; margin:.18em 0 .22em; letter-spacing:-.02em;}
-  h1 .dice{display:inline-block; transform:rotate(-12deg); margin-left:.12em;}
-  .lead{margin:0; color:var(--dim); font-size:.98rem; line-height:1.4;}
-
-  /* Spielkarten-Kacheln */
+  /* Jedes Spiel ist eine Schachtel: Deckel in Vollfarbe, darunter die Schachtelkante */
   .game{
-    position:relative; display:block; overflow:hidden; text-decoration:none; color:inherit;
-    border-radius:24px; padding:18px 18px 18px 20px;
-    border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.35);
-    transition:transform .12s ease, box-shadow .12s ease;
+    position:relative; display:block; overflow:hidden; text-decoration:none; color:#fff; min-height:206px;
+    border-radius:26px; padding:20px 20px 18px; background:var(--c); box-shadow:inset 0 -9px 0 var(--d);
+    transition:transform .12s ease;
   }
-  .game:active{transform:scale(.98);}
-  @media (hover:hover){ .game:hover{transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,0,0,.45);} }
-  .game:focus-visible{outline:3px solid var(--yellow); outline-offset:3px;}
-  .game .title{font-size:clamp(1.5rem,7.2vw,1.8rem); font-weight:900; line-height:1.05; letter-spacing:-.01em; margin:2px 0 10px;}
-  .game .desc{margin:0 0 10px; font-size:.9rem; line-height:1.38; color:rgba(255,255,255,.8);}
-  .chips{display:flex; flex-wrap:wrap; gap:6px;}
-  /* Deko-Karten fließen rechts neben dem Text, damit nichts überlappt */
-  .art{float:right; position:relative; width:150px; height:134px; margin:0 -4px 8px 10px;}
-  .fan{position:absolute; left:0; top:0; width:150px; height:134px; transform-origin:top left;}
-  .chip{font-size:.72rem; font-weight:800; padding:4px 9px; border-radius:99px; background:rgba(0,0,0,.28); white-space:nowrap;}
-  .go{
-    clear:both; margin-top:12px; display:inline-flex; align-items:center; gap:8px;
-    font-weight:900; font-size:.98rem; padding:10px 16px; border-radius:14px;
-  }
-  .resume{
-    display:none; margin-bottom:8px; font-size:.76rem; font-weight:800; padding:5px 10px; border-radius:99px;
-    background:rgba(255,255,255,.92); color:#14121a;
-  }
-  .resume.on{display:inline-flex; align-items:center; gap:6px;}
-  .resume i{width:8px; height:8px; border-radius:50%; background:#2ecc71; box-shadow:0 0 0 3px rgba(46,204,113,.25);}
+  .game:active{transform:scale(.975);}
+  .game:focus-visible,.btn:focus-visible{outline:4px solid var(--ink); outline-offset:3px;}
+  .game .title{margin:0 0 8px; font-weight:400; line-height:.95; position:relative; z-index:2;}
+  .game .desc{margin:0; width:53%; font-size:.95rem; font-weight:650; line-height:1.32; position:relative; z-index:2;}
+  .game .meta{margin:8px 0 14px; width:56%; font-size:.82rem; font-weight:700; opacity:.82; position:relative; z-index:2;}
+  .go{display:inline-block; position:relative; z-index:2; margin-bottom:8px; font-weight:900; font-size:1.02rem; padding:11px 20px; border-radius:99px; background:#fff; color:var(--ink);}
+  .resume{display:none; position:relative; z-index:2; margin-bottom:10px; font-size:.8rem; font-weight:800; padding:6px 12px; border-radius:99px; background:#fff; color:var(--ink);}
+  .resume.on{display:inline-flex; align-items:center; gap:7px;}
+  .resume i{width:9px; height:9px; border-radius:50%; background:#1fae5b;}
+  .art{position:absolute; right:0; top:0; bottom:0; width:47%;}
 
-  /* Knäckebrot: grüner Filz + Spielkarten */
-  .kb{background:radial-gradient(120% 120% at 80% 10%, var(--felt) 0%, var(--felt2) 70%);}
-  .kb .go{background:var(--gold); color:#3a2c00; box-shadow:0 3px 0 #b68f1c;}
-  .pc{
-    position:absolute; width:62px; height:88px; border-radius:9px; background:#fdfdf8; color:#1c1c1c;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    font-weight:900; box-shadow:0 4px 10px rgba(0,0,0,.45);
-  }
-  .pc b{font-size:1.6rem; line-height:1;} .pc span{font-size:1.1rem; line-height:1;}
-  .pc.red{color:#c62828;}
-  .pc.back{background:repeating-linear-gradient(45deg,#7a1f2b 0 6px,#8d2b38 6px 12px); border:3px solid #fdfdf8;}
-  .kb .c1{left:2px; top:18px; transform:rotate(-16deg);}
-  .kb .c2{left:42px; top:4px; transform:rotate(-2deg);}
-  .kb .c3{left:82px; top:20px; transform:rotate(14deg);}
-  .kb .bread{position:absolute; right:22px; bottom:14px; font-size:2.5rem; transform:rotate(-10deg); filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));}
+  .kb{--c:#17804a; --d:#0e5c34;}
+  .kb .title{font-family:"Bagel",sans-serif; font-size:clamp(2.1rem,10.500vw,3.1rem);}
+  .brot{position:absolute; width:108px; right:12px; bottom:18px; transform:rotate(7deg); overflow:visible; transform-origin:50% 100%;}
+  .pc{position:absolute; width:62px; height:88px; border-radius:9px; background:#fffdf6; color:#1c1c1c; padding:7px 8px; font-weight:900; line-height:1; box-shadow:0 2px 0 #d5cdb8;}
+  .pc b{display:block; font-size:1.5rem; letter-spacing:-.05em;} .pc span{font-size:1.1rem;} .pc.red{color:#c62828;}
+  .kb .c1{right:96px; bottom:72px; transform:rotate(-17deg);} .kb .c2{right:52px; bottom:104px; transform:rotate(-3deg);}
 
-  /* Niveaulimbo: Lila mit Pink + Frage-/Antwortkarten */
-  .nl{background:radial-gradient(120% 120% at 85% 0%, rgba(255,61,139,.55) 0%, var(--violet) 62%);}
-  .nl .title{font-style:italic; letter-spacing:.02em;}
-  .nl .title span{color:var(--yellow);}
-  .nl .go{background:var(--pink); color:#fff; box-shadow:0 3px 0 var(--pinkd);}
-  .tc{
-    position:absolute; width:86px; height:112px; border-radius:10px; padding:9px 8px;
-    font-size:.62rem; font-weight:800; line-height:1.25; box-shadow:0 6px 14px rgba(0,0,0,.45);
-  }
-  .tc.q{background:#141018; color:#fff; border:1px solid rgba(255,255,255,.18); left:4px; top:2px; transform:rotate(-9deg);}
-  .tc.a{background:#fff6e6; color:#1a1226; left:58px; top:20px; transform:rotate(9deg);}
-  .tc u{text-decoration:none; display:inline-block; width:34px; border-bottom:2px solid currentColor; transform:translateY(-2px);}
-  .tc small{position:absolute; left:8px; bottom:7px; font-size:.5rem; opacity:.55; letter-spacing:.06em;}
+  .nl{--c:#3a1a63; --d:#27104a;}
+  .nl .title{width:min(170px,43vw);} .nl .title svg{display:block; width:100%; height:auto; overflow:visible;} .nl .title text{font-family:"Anton",Impact,sans-serif;}
+  .nl .go{background:#ff3d8b; color:#fff;}
+  .tc{position:absolute; width:96px; height:120px; border-radius:13px; padding:12px 11px; font-size:.86rem; font-weight:800; line-height:1.18; color:#1a1226;}
+  .tc.q{background:#ffe45c; right:56px; top:18px; transform:rotate(-7deg);}
+  .tc.a{background:#fff6e6; right:12px; top:92px; transform:rotate(7deg);}
+  .tc em{position:absolute; right:9px; bottom:9px; font-style:normal; font-size:1.6rem; line-height:1;}
 
-  /* Tic Tac Tschüss: Nachtblau mit Cyan/Orange + Mini-Spielfeld */
-  .tt{background:radial-gradient(120% 120% at 85% 0%, rgba(56,225,255,.38) 0%, #121a3f 55%, #0b0f24 100%);}
-  .tt .title span{color:#ff8a3d;}
-  .tt .go{background:#38e1ff; color:#03242e; box-shadow:0 3px 0 #0b86a8;}
-  .tb{position:absolute; left:14px; top:2px; width:126px; height:126px; overflow:visible;}
-  .tb rect{fill:rgba(255,255,255,.08);}
-  .tb .x{stroke:#38e1ff; stroke-width:6; stroke-linecap:round; fill:none; filter:drop-shadow(0 0 4px rgba(56,225,255,.6));}
-  .tb .o{stroke:#ff8a3d; stroke-width:6; fill:none; filter:drop-shadow(0 0 4px rgba(255,138,61,.6));}
-  .tb .fade{opacity:.35;}
-  .tt .wave{position:absolute; left:40px; top:-4px; font-size:1.05rem; transform-origin:70% 80%;}
+  .tt{--c:#1f5fe0; --d:#1545ac;}
+  .tt .title{font-family:"Bagel",sans-serif; font-size:clamp(2.1rem,10vw,2.9rem);}
+  .tb{position:absolute; right:20px; top:44px; width:136px; height:136px; overflow:visible; transform:rotate(5deg);}
+  .tb rect{fill:rgba(255,255,255,.17);} .tb .x{stroke:#fff; stroke-width:7; stroke-linecap:round; fill:none;} .tb .o{stroke:#ffcf4a; stroke-width:7; fill:none;}
+  .tb .bye{opacity:.35;}
+  .wave{position:absolute; right:134px; top:26px; font-size:1.7rem; transform-origin:70% 80%;}
+  @media (max-width:359px){ .art{transform:scale(.84); transform-origin:100% 80%;} .nl .art{transform-origin:100% 0;} }
 
-  @media (max-width:380px){
-    .art{width:118px; height:106px;}
-    .fan{transform:scale(.78);}
-  }
   @media (prefers-reduced-motion:no-preference){
-    .pc,.tc,.bread,.tb{animation:bob 5s ease-in-out infinite;}
-    .tt .wave{animation:wave 1.6s ease-in-out infinite;}
-    @keyframes wave{0%,60%,100%{rotate:0deg;} 15%{rotate:20deg;} 30%{rotate:-10deg;} 45%{rotate:14deg;}}
-    .kb .c2,.tc.a{animation-delay:-1.6s;} .kb .c3,.bread{animation-delay:-3.1s;}
-    @keyframes bob{50%{translate:0 -4px;}}
+    .auge{animation:blink 4.6s infinite; transform-origin:75px 91px;} .traene{animation:traene 4.6s ease-in infinite;}
+    .wave{animation:wave 2.4s ease-in-out infinite;} .tb .bye{animation:bye 4s ease-in-out infinite;}
+    .tc.a{animation:slap 6s cubic-bezier(.2,1.2,.4,1) infinite;}
+    .limbo-t .lm{animation:squash 8s cubic-bezier(.5,0,.2,1) infinite; transform-origin:80px 112px;} .limbo-t .nv{animation:sink 8s cubic-bezier(.5,0,.2,1) infinite;}
+    .dice{animation:roll 7s cubic-bezier(.4,0,.2,1) infinite;}
+    @keyframes blink{0%,93%,100%{transform:none} 96%{transform:scaleY(.1)}}
+    @keyframes traene{0%,40%{transform:translateY(-4px); opacity:0} 50%{opacity:1} 90%{transform:translateY(34px); opacity:1} 100%{transform:translateY(40px); opacity:0}}
+    @keyframes wave{0%,50%,100%{rotate:0deg} 10%,30%{rotate:20deg} 20%,40%{rotate:-12deg}}
+    @keyframes bye{0%,40%{opacity:1} 70%,90%{opacity:0} 100%{opacity:1}}
+    @keyframes slap{0%{translate:70px -50px; rotate:24deg; opacity:0} 9%,92%{translate:0 0; rotate:0deg; opacity:1} 100%{translate:0 24px; opacity:0}}
+    @keyframes sink{0%,12%,100%{transform:none} 45%,82%{transform:translateY(15px)}}
+    @keyframes squash{0%,12%,100%{transform:none} 45%,82%{transform:skewX(-18deg) scaleY(.6)}}
+    @keyframes roll{0%,78%,100%{rotate:0deg} 88%{rotate:-190deg; translate:-14px -12px} 96%{rotate:-360deg; translate:0 0} 100%{rotate:-360deg}}
   }
 
-  /* Teilen */
   .share{display:flex; gap:10px;}
-  .btn{
-    flex:1; border:0; border-radius:16px; padding:15px 16px; font:inherit; font-weight:800; font-size:1rem; cursor:pointer;
-    background:rgba(255,255,255,.1); color:var(--txt); border:1px solid var(--line); touch-action:manipulation;
-  }
-  .btn.qrb{flex:none; padding:15px 18px;}
+  .btn{flex:1; border:0; border-radius:99px; padding:16px 18px; font:inherit; font-weight:850; font-size:1.02rem; cursor:pointer; background:var(--ink); color:#fff; touch-action:manipulation;}
+  .btn.qrb{flex:none; padding:16px 22px; background:var(--bg2); color:var(--ink);}
   .btn:active{transform:translateY(1px);}
-  .qrbox{display:none; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:16px; text-align:center;}
+  .qrbox{display:none; text-align:center;}
   .qrbox.on{display:block;}
-  .qrbox .qr{width:min(240px,70vw); margin:0 auto 8px; background:#fff; border-radius:12px; padding:10px;}
+  .qrbox .qr{width:min(250px,72vw); margin:0 auto 10px; background:#fff; border-radius:18px; padding:12px;}
   .qrbox .qr svg{display:block; width:100%; height:auto;}
-  .qrbox p{margin:0; font-size:.84rem; color:var(--dim);}
-
+  .qrbox p{margin:0; font-size:.9rem; font-weight:650; color:var(--dim);}
   .spacer{flex:1;}
-  .fine{font-size:.74rem; color:var(--faint); text-align:center; margin:0; line-height:1.45;}
+  .fine{font-size:.84rem; font-weight:600; color:var(--dim); text-align:center; margin:0;}
   .toast{
     position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,20px);
-    background:#fff; color:#14121a; font-weight:800; padding:10px 16px; border-radius:12px; opacity:0;
+    background:var(--ink); color:#fff; font-weight:800; padding:11px 18px; border-radius:99px; opacity:0;
     transition:opacity .2s, transform .2s; pointer-events:none; z-index:10;
   }
   .toast.on{opacity:1; transform:translate(-50%,0);}
@@ -157,61 +115,52 @@
 <body>
 <main class="wrap">
   <header>
-    <div class="kicker">Mini-Games für die Runde</div>
-    <h1>Spieleabend<span class="dice">🎲</span></h1>
-    <p class="lead">Spiel aussuchen, einer macht auf, der Rest kommt per Link oder Code dazu. Jeder spielt auf seinem Handy.</p>
+    <h1>Spiele&shy;abend</h1>
+    <p class="lead">Einer macht auf, der Rest kommt per Link oder Code dazu.</p>
+    <svg class="dice" viewBox="0 0 66 66" aria-hidden="true"><rect x="3" y="3" width="60" height="60" rx="15" fill="#fff"/><g fill="#2b1a10"><circle cx="19" cy="19" r="5.500"/><circle cx="47" cy="19" r="5.500"/><circle cx="33" cy="33" r="5.500"/><circle cx="19" cy="47" r="5.500"/><circle cx="47" cy="47" r="5.500"/></g></svg>
   </header>
 
   <a class="game kb" href="knaeckebrot/" aria-label="Knäckebrot spielen">
     <span class="resume" id="res-kb"><i></i><span></span></span>
+    <div class="art" aria-hidden="true"><div class="pc c1 red"><b>7</b><span>♥&#xFE0E;</span></div><div class="pc c2"><b>A</b><span>♠&#xFE0E;</span></div><svg class="brot" viewBox="0 0 150 170" aria-hidden="true"><defs><mask id="biss"><rect width="150" height="170" fill="#fff"/><g fill="#000"><circle cx="146" cy="8" r="20"/><circle cx="121" cy="2" r="13"/><circle cx="150" cy="36" r="14"/></g></mask></defs><g mask="url(#biss)"><path d="M12 10Q21.0 6 30.0 10Q39.0 4 48.0 10Q57.0 6 66.0 10Q75.0 4 84.0 10Q93.0 6 102.0 10Q111.0 4 120.0 10Q129.0 6 138.0 10Q144 19.4 138 28.8Q146 38.1 138 47.5Q144 56.9 138 66.2Q146 75.6 138 85.0Q144 94.4 138 103.8Q146 113.1 138 122.5Q144 131.9 138 141.2Q146 150.6 138 160.0Q129.0 164 120.0 160Q111.0 166 102.0 160Q93.0 164 84.0 160Q75.0 166 66.0 160Q57.0 164 48.0 160Q39.0 166 30.0 160Q21.0 164 12.0 160Q6 150.6 12 141.2Q4 131.9 12 122.5Q6 113.1 12 103.8Q4 94.4 12 85.0Q6 75.6 12 66.2Q4 56.9 12 47.5Q6 38.1 12 28.8Q4 19.4 12 10.0Z" fill="#a8692c" transform="translate(0 4)"/><path d="M12 10Q21.0 6 30.0 10Q39.0 4 48.0 10Q57.0 6 66.0 10Q75.0 4 84.0 10Q93.0 6 102.0 10Q111.0 4 120.0 10Q129.0 6 138.0 10Q144 19.4 138 28.8Q146 38.1 138 47.5Q144 56.9 138 66.2Q146 75.6 138 85.0Q144 94.4 138 103.8Q146 113.1 138 122.5Q144 131.9 138 141.2Q146 150.6 138 160.0Q129.0 164 120.0 160Q111.0 166 102.0 160Q93.0 164 84.0 160Q75.0 166 66.0 160Q57.0 164 48.0 160Q39.0 166 30.0 160Q21.0 164 12.0 160Q6 150.6 12 141.2Q4 131.9 12 122.5Q6 113.1 12 103.8Q4 94.4 12 85.0Q6 75.6 12 66.2Q4 56.9 12 47.5Q6 38.1 12 28.8Q4 19.4 12 10.0Z" fill="#e2ab5f"/><g fill="#b87a37"><ellipse cx="23.5" cy="23.2" rx="3.0" ry="2.3"/><ellipse cx="37.7" cy="23.8" rx="3.6" ry="2.9"/><ellipse cx="53.7" cy="23.4" rx="3.2" ry="2.4"/><ellipse cx="67.1" cy="23.2" rx="2.8" ry="3.0"/><ellipse cx="83.1" cy="24.6" rx="3.5" ry="2.4"/><ellipse cx="96.6" cy="24.3" rx="3.4" ry="3.0"/><ellipse cx="112.4" cy="23.2" rx="3.3" ry="2.8"/><ellipse cx="126.2" cy="23.4" rx="3.1" ry="2.3"/><ellipse cx="32.2" cy="40.1" rx="3.2" ry="2.5"/><ellipse cx="46.7" cy="39.5" rx="3.6" ry="3.0"/><ellipse cx="60.5" cy="39.2" rx="3.3" ry="2.6"/><ellipse cx="74.4" cy="39.0" rx="3.5" ry="2.2"/><ellipse cx="88.8" cy="39.7" rx="2.9" ry="2.7"/><ellipse cx="104.2" cy="39.1" rx="3.7" ry="2.4"/><ellipse cx="118.7" cy="38.8" rx="3.3" ry="2.4"/><ellipse cx="23.7" cy="55.3" rx="3.0" ry="2.7"/><ellipse cx="39.4" cy="54.0" rx="2.7" ry="2.4"/><ellipse cx="53.7" cy="55.0" rx="2.9" ry="2.5"/><ellipse cx="67.2" cy="54.7" rx="2.6" ry="2.8"/><ellipse cx="83.2" cy="55.7" rx="3.4" ry="3.1"/><ellipse cx="96.0" cy="54.4" rx="3.7" ry="2.9"/><ellipse cx="111.4" cy="55.7" rx="3.3" ry="2.9"/><ellipse cx="125.8" cy="54.2" rx="3.1" ry="2.3"/><ellipse cx="31.1" cy="71.1" rx="3.0" ry="2.2"/><ellipse cx="118.0" cy="69.5" rx="3.5" ry="2.5"/><ellipse cx="23.6" cy="84.8" rx="3.7" ry="2.6"/><ellipse cx="125.6" cy="84.7" rx="2.7" ry="2.4"/><ellipse cx="31.7" cy="100.3" rx="2.6" ry="2.6"/><ellipse cx="118.4" cy="102.0" rx="2.7" ry="2.7"/><ellipse cx="24.5" cy="116.2" rx="3.7" ry="2.6"/><ellipse cx="125.7" cy="116.2" rx="2.6" ry="2.6"/><ellipse cx="30.8" cy="132.6" rx="3.5" ry="2.6"/><ellipse cx="45.0" cy="131.3" rx="2.9" ry="2.4"/><ellipse cx="60.0" cy="132.5" rx="2.8" ry="2.2"/><ellipse cx="76.0" cy="131.9" rx="3.7" ry="2.6"/><ellipse cx="90.5" cy="132.1" rx="3.5" ry="2.9"/><ellipse cx="104.3" cy="131.0" rx="2.8" ry="3.0"/><ellipse cx="119.7" cy="132.6" rx="3.0" ry="2.8"/><ellipse cx="24.6" cy="147.5" rx="3.5" ry="2.7"/><ellipse cx="38.9" cy="147.6" rx="2.9" ry="3.0"/><ellipse cx="54.1" cy="146.3" rx="3.7" ry="3.1"/><ellipse cx="68.1" cy="146.3" rx="3.6" ry="2.3"/><ellipse cx="83.3" cy="147.5" rx="2.7" ry="2.4"/><ellipse cx="97.3" cy="147.3" rx="3.4" ry="3.0"/><ellipse cx="111.0" cy="146.2" rx="3.6" ry="2.2"/><ellipse cx="127.0" cy="146.4" rx="3.5" ry="2.9"/></g></g><g fill="none" stroke="#4a2a0d" stroke-width="5" stroke-linecap="round"><path d="M60 111q15-13 30 0"/><path d="M44 81l12-5M106 81l-12-5" stroke-width="4"/></g><g class="auge" fill="#4a2a0d"><circle cx="54" cy="91" r="5.500"/><circle cx="96" cy="91" r="5.500"/></g><path class="traene" d="M102 99q5 7 0 10q-5-3 0-10z" fill="#5cc4ee"/></svg></div>
     <h2 class="title">Knäckebrot</h2>
-    <div class="art" aria-hidden="true"><div class="fan">
-      <div class="pc c1"><b>7</b><span>♥</span></div>
-      <div class="pc c2 back"></div>
-      <div class="pc c3"><b>A</b><span>♠</span></div>
-    </div></div>
-    <p class="desc">Shithead online. Wer am Ende noch Karten hat, ist das Knäckebrot.</p>
-    <div class="chips"><span class="chip">2–12 Spieler</span><span class="chip">Joker optional</span></div>
-    <span class="go">Spielen →</span>
-    <div class="bread" aria-hidden="true">🍞</div>
+    <p class="desc">Wer zuletzt noch Karten hat, ist das Knäckebrot.</p>
+    <p class="meta">2 bis 12 Spieler</p>
+    <span class="go">Spielen</span>
   </a>
 
   <a class="game nl" href="niveaulimbo/" aria-label="Niveaulimbo spielen">
     <span class="resume" id="res-nl"><i></i><span></span></span>
-    <h2 class="title">Niveau<span>limbo</span></h2>
-    <div class="art" aria-hidden="true"><div class="fan">
-      <div class="tc q">Was ist bei Bernd in der Kindheit schief&shy;gelaufen? <u></u><small>NIVEAULIMBO</small></div>
-      <div class="tc a">Der Leichen&shy;wagen als Uber<small>NIVEAULIMBO</small></div>
-    </div></div>
-    <p class="desc">Lückentext-Partyspiel mit schwarzem Humor. Der Boss kürt die schlimmste Antwort.</p>
-    <div class="chips"><span class="chip">ab 3 Spieler</span><span class="chip">18+</span></div>
-    <span class="go">Spielen →</span>
+    <div class="art" aria-hidden="true">
+      <div class="tc q">Warum bin ich so klebrig?</div>
+      <div class="tc a">Ein nasser Furz.<em>💨</em></div>
+    </div>
+    <h2 class="title"><svg class="limbo-t" viewBox="0 0 160 114" role="img" aria-label="Niveaulimbo">
+      <g class="lm"><text x="2" y="112" font-size="47" textLength="128" lengthAdjust="spacingAndGlyphs" fill="#fff6e6">LIMBO</text></g>
+      <g class="nv"><text x="2" y="52" font-size="55" textLength="146" lengthAdjust="spacingAndGlyphs" fill="#ff3d8b">NIVEAU</text><rect x="0" y="57" width="152" height="6" rx="3" fill="#ffe45c"/></g>
+    </svg></h2>
+    <p class="desc">Schmutzige Lücken füllen. Die schlimmste Antwort gewinnt.</p>
+    <p class="meta">Ab 3 Spielern, ab 18</p>
+    <span class="go">Spielen</span>
   </a>
 
   <a class="game tt" href="tictactschuess/" aria-label="Tic Tac Tschüss spielen">
     <span class="resume" id="res-tt"><i></i><span></span></span>
-    <h2 class="title">Tic Tac <span>Tschüss</span></h2>
-    <div class="art" aria-hidden="true"><div class="fan">
-      <svg class="tb" viewBox="0 0 126 126">
-        <rect x="0" y="0" width="38" height="38" rx="9"/><rect x="44" y="0" width="38" height="38" rx="9"/><rect x="88" y="0" width="38" height="38" rx="9"/>
-        <rect x="0" y="44" width="38" height="38" rx="9"/><rect x="44" y="44" width="38" height="38" rx="9"/><rect x="88" y="44" width="38" height="38" rx="9"/>
-        <rect x="0" y="88" width="38" height="38" rx="9"/><rect x="44" y="88" width="38" height="38" rx="9"/><rect x="88" y="88" width="38" height="38" rx="9"/>
-        <path class="x fade" d="M9 9L29 29M29 9L9 29"/>
-        <path class="x" d="M97 9L117 29M117 9L97 29"/>
-        <path class="x" d="M97 97L117 117M117 97L97 117"/>
-        <circle class="o" cx="63" cy="63" r="10.5"/>
-        <circle class="o" cx="19" cy="107" r="10.5"/>
-      </svg>
-      <span class="wave">👋</span>
-    </div></div>
-    <p class="desc">Tic Tac Toe ohne Unentschieden: Setzt du dein viertes Zeichen, verschwindet dein ältestes.</p>
-    <div class="chips"><span class="chip">2 Spieler + Zuschauer</span><span class="chip">Bot dabei</span></div>
-    <span class="go">Spielen →</span>
+    <div class="art" aria-hidden="true">
+      <svg class="tb" viewBox="0 0 126 126"><rect x="0" y="0" width="38" height="38" rx="9"/><rect x="44" y="0" width="38" height="38" rx="9"/><rect x="88" y="0" width="38" height="38" rx="9"/><rect x="0" y="44" width="38" height="38" rx="9"/><rect x="44" y="44" width="38" height="38" rx="9"/><rect x="88" y="44" width="38" height="38" rx="9"/><rect x="0" y="88" width="38" height="38" rx="9"/><rect x="44" y="88" width="38" height="38" rx="9"/><rect x="88" y="88" width="38" height="38" rx="9"/>
+        <path class="x bye" d="M9 9L29 29M29 9L9 29"/><path class="x" d="M97 9L117 29M117 9L97 29"/><path class="x" d="M97 97L117 117M117 97L97 117"/>
+        <circle class="o" cx="63" cy="63" r="10.500"/><circle class="o" cx="19" cy="107" r="10.500"/>
+      </svg><span class="wave">👋</span>
+    </div>
+    <h2 class="title">Tic Tac<br>Tschüss</h2>
+    <p class="desc">Dein viertes Zeichen lässt dein ältestes verschwinden.</p>
+    <p class="meta">2 Spieler, Zuschauer oder Bot</p>
+    <span class="go">Spielen</span>
   </a>
 
   <div class="share">
-    <button class="btn" id="btn-share">📲 Link teilen</button>
-    <button class="btn qrb" id="btn-qr" aria-expanded="false" aria-controls="qrbox">QR</button>
+    <button class="btn" id="btn-share">Link teilen</button>
+    <button class="btn qrb" id="btn-qr" aria-expanded="false" aria-controls="qrbox">QR-Code</button>
   </div>
   <div class="qrbox" id="qrbox">
     <div class="qr" id="qr"></div>

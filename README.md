@@ -19,6 +19,7 @@ Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name
 - Tutorial über den ❓-Button, Joker-Option in der Lobby
 - **8 = aussetzen:** Jede 8 überspringt einen Mitspieler, zwei 8er zwei. Sind alle anderen übersprungen (z. B. zu zweit), ist man nochmal dran
 - **Nachwerfen:** Wer gelegt hat, darf gleiche Karten hinterherwerfen, solange der nächste Spieler noch nichts gemacht hat – auch frisch nachgezogene. Passende Karten leuchten blau
+- **Umdrehen:** Wer gelegt hat und nur noch verdeckte Karten besitzt, darf sofort eine davon aussuchen und umdrehen. Passt sie, kann er sie nachwerfen; sonst bleibt sie offen und ist sein nächster Zug
 - Auf dem Stapel liegt der letzte Zug aufgefächert vorne, die Karten davor schauen dunkler heraus. Eine 3 ist durchsichtig, die Karte, die zählt, hat dann einen goldenen Rand
 
 ## Niveaulimbo
@@ -27,6 +28,7 @@ Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name
 - Jede Runde ist jemand Boss, liest die Frage vor und krönt die beste (schlimmste) Antwortkarte
 - In der Lobby: Punkte zum Sieg, „Kollege Zufall" als blinder Mitspieler, eigene Karten für Insider, das „Abgrund-Paket" mit den wirklich finsteren Karten und „Persönlich werden" – Karten mit den Namen der Mitspieler
 - Karten stehen in `niveaulimbo/karten.js` und lassen sich dort einfach ergänzen
+- **Teaser-Animationen:** Persönliche Karten haben in `karten.js` ein eigenes Animations-Kürzel, alle anderen bekommen es über Stichwörter (`NL_FXR`). Das Aussehen steht als `.tz-…` im CSS
 
 ## Tic Tac Tschüss
 
@@ -37,4 +39,4 @@ Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name
 
 ## Neues Spiel hinzufügen
 
-Eigener Ordner mit einer `index.html`, gemeinsame Bibliotheken liegen in `vendor/`. Auf der Startseite (`index.html` im Hauptordner) eine Kachel ergänzen und im Spiel einen Link `../` „← Alle Spiele" einbauen. Alles auf `main` wird automatisch nach GitHub Pages veröffentlicht.
+Eigener Ordner mit einer `index.html`, gemeinsame Bibliotheken und Schriften liegen in `vendor/`. Auf der Startseite (`index.html` im Hauptordner) eine Kachel ergänzen und im Spiel einen Link `../` „← Alle Spiele" einbauen. Alles auf `main` wird automatisch nach GitHub Pages veröffentlicht.

@@ -10,6 +10,7 @@
 <meta property="og:description" content="Komm in unsere Runde – das Kartenspiel für Leute, die kein Niveau zu verlieren haben.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%98%88%3C/text%3E%3C/svg%3E">
 <style>
+  @font-face{font-family:"Anton"; src:url(../vendor/fonts/anton.woff2) format("woff2"); font-display:block;}
   :root{
     --bg:#120c1b; --bg2:#1d1431; --panel:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
     --txt:#f7f2ff; --dim:rgba(247,242,255,.64);
@@ -66,10 +67,21 @@
   .panel{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:14px;}
 
   /* Start */
-  .logo{margin:7vh auto 0; text-align:center; line-height:.86; font-weight:900; width:max-content;}
-  .logo .l1{display:block; font-size:3.7rem; letter-spacing:-.01em; color:transparent; -webkit-text-stroke:2.5px var(--pink);}
-  .logo .lbar{display:block; height:11px; border-radius:9px; background:var(--yellow); margin:8px -20px 10px; transform:rotate(-4deg); box-shadow:0 0 26px rgba(255,228,92,.55);}
-  .logo .l2{display:block; font-size:2.3rem; color:var(--cream); letter-spacing:.34em; margin-right:-.34em; transform:skewX(-9deg) scaleY(.8);}
+  /* Schriftzug als Limbo: NIVEAU liegt auf der Stange und sinkt mit ihr, LIMBO muss drunter durch. */
+  .limbo{display:block; width:100%; max-width:400px; height:auto; margin:max(2vh,8px) auto 0; overflow:visible;}
+  .limbo text{font-family:"Anton",Impact,sans-serif; text-anchor:middle;}
+  .limbo .nv,.limbo .lm{animation:sink 8s cubic-bezier(.5,0,.2,1) infinite;}
+  .limbo .lm{animation-name:squash; transform-origin:180px 238px;}
+  @keyframes sink{0%,12%{transform:none} 28%,40%{transform:translateY(17px)} 56%,82%{transform:translateY(38px)} 100%{transform:none}}
+  @keyframes squash{0%,12%{transform:none} 28%,40%{transform:skewX(-9deg) scaleY(.8)} 56%,82%{transform:skewX(-20deg) scaleY(.55)} 100%{transform:none}}
+  #scr-home{overflow-x:clip;}
+  .demo{position:relative; height:128px; margin:0 6px 2px;}
+  .demo .dq,.demo .da{position:absolute; font-weight:800; line-height:1.2; border-radius:16px;}
+  .demo .dq{left:0; top:0; width:64%; height:104px; background:var(--yellow); color:var(--ink); padding:13px 14px; font-size:1rem; transform:rotate(-3deg);}
+  .demo .da{right:0; top:22px; width:49%; height:104px; background:var(--cream); color:var(--ink); padding:12px 12px; font-size:.95rem; transform:rotate(4deg); box-shadow:0 8px 20px rgba(0,0,0,.4);}
+  .demo .da.in{animation:slap .45s cubic-bezier(.2,1.3,.4,1);}
+  @keyframes slap{0%{transform:translate(50px,-46px) rotate(22deg); opacity:0} 100%{transform:rotate(4deg); opacity:1}}
+  @media (max-height:740px){ .demo{display:none;} }
   .tagline{text-align:center; color:var(--dim); margin:4px 0 6px; font-weight:600; line-height:1.35;}
   .pill{align-self:center; background:rgba(255,228,92,.14); border:1px solid rgba(255,228,92,.5); color:var(--yellow); border-radius:99px; padding:8px 16px; font-size:.92rem; font-weight:700;}
   .or{display:flex; align-items:center; gap:10px; color:var(--dim); font-size:.8rem; margin-top:6px;}
@@ -161,8 +173,77 @@
   .hand.deal .acard{animation:deal .32s ease-out backwards;}
   .acard.sel{transform:translateY(-5px) rotate(-1.2deg); box-shadow:0 0 0 4px var(--pink), 0 12px 22px rgba(255,61,139,.5);}
   .acard .ord{position:absolute; top:-9px; right:-7px; background:var(--pink); color:#fff; border-radius:99px; width:27px; height:27px; display:grid; place-items:center; font-size:.85rem; box-shadow:0 2px 0 var(--pinkd);}
-  .acard.cust::after{content:"✍️"; position:absolute; right:8px; bottom:5px; font-size:.75rem; opacity:.75;}
-  .acard.roast::after{content:"🎯"; position:absolute; right:8px; bottom:5px; font-size:.75rem; opacity:.75;}
+  .acard.cust::after{content:"✍️"; position:absolute; left:12px; bottom:6px; font-size:.75rem; opacity:.75;}
+  .acard.hasfx,.acard.roast,.acard.cust{padding-bottom:36px;}
+  .acard.roast,.sub.up.roast{background:#ffd3e2; --creamd:#d891ad;}
+  .acard.roast::after,.sub.up.roast::after{content:"🎯 persönlich"; position:absolute; left:12px; bottom:9px; font-size:.64rem; font-weight:800; color:#a3124f;}
+
+  .sub.up.win.roast{background:var(--yellow);} .sub.up.win.roast::after{color:var(--ink);}
+
+  /* ===== Teaser-Animationen =====
+     .m = Motiv in der Ecke, .p = drei Teilchen. Ohne .play steht nur das Motiv blass da. */
+  .tx{position:relative; z-index:1;}
+  .tz{position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; --n:3;}
+  .tz i{position:absolute; font-style:normal; line-height:1; display:block;}
+  .tz .m{right:9px; bottom:8px; font-size:1.45rem; opacity:.42; transform-origin:50% 100%;}
+  .tz .p{right:16px; bottom:16px; font-size:.8rem; opacity:0;}
+  .tz.play .m{opacity:1;}
+  .qcard{position:relative;}
+  .qcard .tz .m{right:66px; bottom:13px; font-size:1.6rem;} .qcard .tz .p{right:74px; bottom:22px;}
+  .qcard .foot{position:relative; z-index:1;}
+  .sub.up.hasfx{padding-bottom:36px;}
+  .tz.play .p:nth-child(3){--x:-16px; animation-delay:.28s !important;} .tz.play .p:nth-child(4){--x:-34px; animation-delay:.56s !important;} .tz.play .p{--x:0px;}
+  /* Teilchen: steigen auf (Standard), tropfen oder platzen weg */
+  .tz.play .p{animation:tzrise 1.5s ease-out var(--n) both;}
+  .tz-drip.play .p,.tz-lick.play .p,.tz-limp.play .p{animation-name:tzfall; bottom:auto; top:-14px;}
+  .tz-heart.play .p,.tz-peach.play .p,.tz-puke.play .p,.tz-tissue.play .p{animation-name:tzburst;}
+  .tz-peek.play .p,.tz-dead.play .p{animation-name:tzrise;}
+  @keyframes tzrise{0%{transform:translate(var(--x),0) scale(.6); opacity:0} 25%{opacity:.85} 100%{transform:translate(calc(var(--x) - 8px),-74px) rotate(-18deg) scale(1.1); opacity:0}}
+  @keyframes tzfall{0%{transform:translate(var(--x),0); opacity:0} 15%{opacity:.8} 80%{opacity:.7} 100%{transform:translate(var(--x),120px); opacity:0}}
+  @keyframes tzburst{0%{transform:scale(.4); opacity:0} 25%{opacity:.9} 100%{transform:translate(calc(var(--x)*2 - 22px),calc(-34px - var(--x)*.4)) rotate(-50deg); opacity:0}}
+  /* Motive */
+  .tz-drip.play .m{animation:tzplop 1.5s ease-in-out var(--n);}
+  .tz-stink.play .m{animation:tzpuff 1.5s ease-out var(--n);}
+  .tz-stink .p{color:#6f9a1c; font-weight:900; font-size:1.3rem;} .tz-stink.play .p{animation-name:tzstink;}
+  .tz-bed.play .m{animation:tzshake .24s linear 18;}
+  .tz-limp.play .m{animation:tzlimp 3s ease-in-out 2 both;}
+  .tz-peach.play .m{animation:tzjiggle .75s ease-in-out 6;}
+  .tz-puke.play .m,.tz-poop.play .m{animation:tzplop 1.5s ease-in-out var(--n);}
+  .tz-booze.play .m{animation:tztilt 2.2s ease-in-out 2;}
+  .tz-buzz.play .m{animation:tzbuzz .9s linear 5;}
+  .tz-peek.play .m{animation:tzpeek 2.6s ease-in-out 2;}
+  .tz-heart.play .m,.tz-fire.play .m,.tz-germ.play .m{animation:tzbeat .8s ease-in-out 6;}
+  .tz-cash.play .m,.tz-ghost.play .m,.tz-holy.play .m{animation:tzfloat 2.2s ease-in-out 2;}
+  .tz-dead.play .m{animation:tzrattle 1.4s ease-in-out var(--n);}
+  .tz-lick.play .m{animation:tzlick 1.1s ease-in-out 4;}
+  .tz-tissue.play .m{transform-origin:50% 50%; animation:tzroll 1.6s ease-in-out var(--n);}
+  .tz-dizzy.play .m,.tz-clown.play .m{animation:tzdizzy 1.6s ease-in-out var(--n);}
+  .tz-nude.play .m{animation:tzhide 2.6s steps(1) 2;}
+  .tz-nude .p{right:9px; bottom:8px; font-size:1.45rem;} .tz-nude.play .p{animation:none;} .tz-nude.play .p:nth-child(2){animation:tzshow 2.6s steps(1) 2;}
+  .qcard .tz-nude .p{right:66px; bottom:13px; font-size:1.6rem;}
+  .tz-cam.play .m{animation:tzplop 1.6s ease-in-out 2;}
+  .tz-cam.play .p:nth-child(2){inset:0; background:#fff; animation:tzflash 1.6s ease-out 2;}
+  .tz-cop.play .m{animation:tzbeat .8s ease-in-out 5;}
+  .tz-cop.play .p:nth-child(2){inset:0; animation:tzblue 1.2s linear 3;}
+  @keyframes tzshake{25%{transform:translateX(-2px) rotate(-3deg)} 75%{transform:translateX(2px) rotate(3deg)}}
+  @keyframes tzplop{0%,100%{transform:none} 30%{transform:scale(1.18,.8)} 55%{transform:scale(.9,1.16) translateY(-4px)}}
+  @keyframes tzpuff{0%{transform:translateX(14px) scale(.5); opacity:0} 40%{opacity:1} 100%{transform:none}}
+  @keyframes tzstink{0%{transform:translate(var(--x),0) rotate(90deg); opacity:0} 30%{opacity:.75} 60%{transform:translate(calc(var(--x) + 5px),-34px) rotate(75deg)} 100%{transform:translate(calc(var(--x) - 4px),-72px) rotate(105deg); opacity:0}}
+  @keyframes tzlimp{0%{transform:rotate(38deg)} 25%,45%{transform:rotate(-42deg) scale(1.22)} 55%{transform:rotate(-34deg) scale(1.15)} 90%,100%{transform:rotate(72deg) scale(.86)}}
+  @keyframes tzjiggle{0%,100%{transform:none} 25%{transform:scale(1.14,.9) rotate(-5deg)} 60%{transform:scale(.93,1.08) rotate(5deg)}}
+  @keyframes tztilt{0%,100%{transform:none} 45%,60%{transform:rotate(-62deg) translateY(-4px)}}
+  @keyframes tzbuzz{0%,55%,100%{transform:none} 8%,24%,40%{transform:rotate(-9deg)} 16%,32%,48%{transform:rotate(9deg)}}
+  @keyframes tzpeek{0%,100%{transform:translateY(24px)} 25%,70%{transform:none} 45%{transform:translateX(-7px)}}
+  @keyframes tzbeat{50%{transform:scale(1.22)}}
+  @keyframes tzfloat{50%{transform:translateY(-12px) rotate(-8deg)}}
+  @keyframes tzrattle{0%,40%,100%{transform:none} 10%,30%{transform:rotate(-11deg)} 20%{transform:rotate(11deg)}}
+  @keyframes tzlick{0%,100%{transform:none} 50%{transform:translate(-9px,-9px) scale(1.15,1.35) rotate(-14deg)}}
+  @keyframes tzroll{0%{transform:none} 50%{transform:translateX(-26px) rotate(-200deg)} 100%{transform:none}}
+  @keyframes tzdizzy{25%{transform:rotate(-16deg) translateX(-3px)} 75%{transform:rotate(16deg) translateX(3px)}}
+  @keyframes tzhide{0%{opacity:1} 45%{opacity:0} 80%{opacity:1}}
+  @keyframes tzshow{0%{opacity:0} 45%{opacity:1} 80%{opacity:0}}
+  @keyframes tzflash{0%,40%{opacity:0} 45%{opacity:.85} 100%{opacity:0}}
+  @keyframes tzblue{0%,100%{background:transparent; opacity:1} 25%{background:rgba(40,90,255,.24); opacity:1} 50%{background:transparent; opacity:1} 75%{background:rgba(255,40,60,.22); opacity:1}}
   .hand.off .acard{opacity:.5; box-shadow:none;}
   .secl{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); font-weight:800; margin:6px 0 8px;}
 
@@ -248,9 +329,15 @@
 
 <!-- ============ Start ============ -->
 <section class="scr on" id="scr-home"><div class="wrap">
-  <div class="logo" role="img" aria-label="Niveaulimbo">
-    <span class="l1">NIVEAU</span><span class="lbar"></span><span class="l2">LIMBO</span>
-  </div>
+  <svg class="limbo" viewBox="0 0 360 246" role="img" aria-label="Niveaulimbo">
+    <g fill="#5b3f8f"><rect x="16" y="8" width="8" height="232" rx="4"/><rect x="336" y="8" width="8" height="232" rx="4"/><rect x="4" y="236" width="32" height="8" rx="4"/><rect x="324" y="236" width="32" height="8" rx="4"/></g>
+    <g class="lm"><text x="180" y="238" font-size="101" textLength="262" lengthAdjust="spacingAndGlyphs" fill="#fff6e6">LIMBO</text></g>
+    <g class="nv">
+      <text x="180" y="118" font-size="117" textLength="286" lengthAdjust="spacingAndGlyphs" fill="#ff3d8b">NIVEAU</text>
+      <rect x="6" y="125" width="348" height="11" rx="5.5" fill="#ffe45c"/>
+      <path d="M52 125h20l-8 11H44zM112 125h20l-8 11h-20zM172 125h20l-8 11h-20zM232 125h20l-8 11h-20zM292 125h20l-8 11h-20z" fill="#e5226f"/>
+    </g>
+  </svg>
   <p class="tagline">Das Kartenspiel für Leute,<br>die kein Niveau zu verlieren haben.</p>
   <div id="invite-pill" class="pill" style="display:none"></div>
   <div class="stack">
@@ -265,6 +352,7 @@
       <button class="btn yel" id="btn-join" style="width:auto; flex:none;">Rein da</button>
     </div>
   </div>
+  <div class="demo" id="demo" aria-hidden="true"></div>
   <button class="link" id="btn-own" style="display:none">Lieber ein eigenes Spiel aufmachen</button>
   <div class="spacer"></div>
   <button class="link" data-act="rules">Wie geht das? 📖</button>
@@ -307,7 +395,7 @@
       <input type="checkbox" class="tog" id="chk-dark">
     </label>
     <label class="optrow">
-      <div><b>Persönlich werden 🎯</b><small>Mischt Karten mit euren Namen in den Stapel. Ab jetzt geht es gegen die eigenen Leute.</small></div>
+      <div><b>Persönlich werden 🎯</b><small>Karten mit euren Namen, weit unter der Gürtellinie. Danach kann euch keiner mehr in die Augen schauen.</small></div>
       <input type="checkbox" class="tog" id="chk-roast">
     </label>
   </div>
@@ -429,6 +517,17 @@ const ct=(id,st)=>{
   const t=aText(id,st), dot=/[.!?…“”"]$/.test(t)?"":".";   // trockener Punkt auf der Karte, nicht in der Lücke
   return (t+dot).split(" ").map(w=>w.length<=14?'<span class="nb">'+esc(w)+'</span>':esc(w)).join(" ");
 };
+/* Teaser-Animation: kleine Szene unten rechts auf der Karte. play=true spielt sie ab, sonst steht sie blass in der Ecke. */
+const FXC={};
+const aFx=(id,st)=>{ if(id<0){ const c=(st&&st.custom&&st.custom[-id-1])||{}; return c.fx||NL_fx(c.t||""); } return id in FXC?FXC[id]:(FXC[id]=NL_fx(aText(id))); };
+const qFx=q=> q<0 ? (((cur()||{}).cqf||[])[-q-1]||"") : NL_fx(qText(q));
+const isRoast=(id,st)=> id<0 && ((st.custom[-id-1]||{}).by==="sys");
+const TZ2={nude:"🐵", cam:"", cop:"", bed:"💗", fire:"🔥", cash:"💶", drip:"💧", booze:"🫧", puke:"💚", lick:"💧", limp:"💧", dizzy:"💫", holy:"✨", dead:"🪦", buzz:"❗", clown:"🎈", tissue:"💦", peach:"👋", poop:"🪰", germ:"🦠", ghost:"👻", heart:"💔", stink:"〰", peek:"❓"};
+function tz(fx,play){
+  if(!NL_FX[fx]) return "";
+  const p=TZ2[fx]||"";
+  return '<span class="tz tz-'+fx+(play?" play":"")+'" aria-hidden="true"><i class="m">'+NL_FX[fx]+'</i>'+(play?'<i class="p">'+p+'</i><i class="p">'+p+'</i><i class="p">'+p+'</i>':'')+'</span>';
+}
 function qHtml(q,ans,st){
   const parts=qText(q).split("_"), f=a=>'<span class="fill">'+esc(aText(a,st))+'</span>';
   if(parts.length===1) return esc(parts[0])+(ans&&ans.length?'<div class="under">'+ans.map(f).join("")+'</div>':"");
@@ -532,7 +631,7 @@ function newPlayer(id,name){
 }
 function newState(code,name){
   HS=null;
-  return {phase:"lobby", code, opt:{goal:7, bot:false, dark:true, roast:true}, players:[newPlayer(ME_ID,name)], custom:[], cq:[], kicked:[],
+  return {phase:"lobby", code, opt:{goal:7, bot:false, dark:true, roast:true}, players:[newPlayer(ME_ID,name)], custom:[], cq:[], cqf:[], kicked:[],
           round:0, judge:null, q:0, subs:[], focus:-1, win:null, final:false, dq:[], da:[]};
 }
 const qIds=()=>[...Q_ALL.keys()].filter(i=>HS.opt.dark || i<NL_Q.length);
@@ -547,15 +646,19 @@ function darkFirst(ids,baseLen){
 }
 /* „Persönlich werden“: Vorlagen mit den Namen der Mitspieler füllen. Läuft über die eigenen Karten (by:"sys"). */
 function makeRoast(){
-  HS.custom=HS.custom.filter(c=>c.by!=="sys"); HS.cq=[];
+  HS.custom=HS.custom.filter(c=>c.by!=="sys"); HS.cq=[]; HS.cqf=[];
   if(!HS.opt.roast) return;
-  const names=shuffle(HS.players.filter(p=>!p.bot).map(p=>p.name));
+  const names=shuffle([...new Set(HS.players.filter(p=>!p.bot).map(p=>p.name))]);
   if(!names.length) return;
   let k=0;
   const gen=n=>/[sßxz]$/i.test(n)?n+"’":n+"s";
-  const fill=t=>{ const n=names[k++%names.length]; return t.replace(/\{g\}/g,gen(n)).replace(/\{n\}/g,n); };
-  shuffle(NL_RA.slice()).slice(0,6+2*names.length).forEach(t=>HS.custom.push({t:fill(t), by:"sys"}));
-  shuffle(NL_RQ.slice()).slice(0,3+names.length).forEach(t=>HS.cq.push(fill(t)));
+  const fill=t=>{
+    const n=names[k++%names.length], rest=names.filter(x=>x!==n), m=rest[Math.floor(Math.random()*rest.length)]||n;
+    return t.replace(/\{(\w)\}/g,(_,c)=>c==="g"?gen(n):c==="h"?gen(m):c==="m"?m:n);
+  };
+  const deal=(l,n)=>shuffle(l.filter(([t])=>names.length>1 || !/\{[mh]\}/.test(t))).slice(0,n);
+  deal(NL_RA,8+3*names.length).forEach(([t,fx])=>HS.custom.push({t:fill(t), by:"sys", fx}));
+  deal(NL_RQ,4+names.length).forEach(([t,fx])=>{ HS.cq.push(fill(t)); HS.cqf.push(fx); });
 }
 function buildDecks(){
   makeRoast();
@@ -591,7 +694,7 @@ function startGame(){
 }
 function toLobby(){
   HS.phase="lobby"; HS.round=0; HS.subs=[]; HS.win=null; HS.final=false; HS.focus=-1; HS.q=0;
-  HS.custom=HS.custom.filter(c=>c.by!=="sys"); HS.cq=[];
+  HS.custom=HS.custom.filter(c=>c.by!=="sys"); HS.cq=[]; HS.cqf=[];
   HS.players.forEach(p=>{ p.score=0; p.hand=[]; });
 }
 function startRound(){
@@ -776,9 +879,9 @@ function renderLobby(st){
 function handHtml(st,me,active,deal){
   return '<div class="hand'+(active?"":" off")+(deal?" deal":"")+'">'+me.hand.map((c,i)=>{
     const o=sel.indexOf(c);
-    const mark=c<0 ? ((st.custom[-c-1]||{}).by==="sys"?" roast":" cust") : "";
+    const on=o>=0&&active, fx=aFx(c,st), mark=(c<0 ? (isRoast(c,st)?" roast":" cust") : "")+(fx?" hasfx":"");
     return '<button class="acard'+(o>=0&&active?" sel":"")+mark+'" '+(active?'data-card="'+c+'"':"disabled")+' style="animation-delay:'+(i*35)+'ms">'+
-      '<span>'+ct(c,st)+'</span>'+(o>=0&&active&&pickN(st.q)>1?'<span class="ord">'+(o+1)+'</span>':'')+'</button>';
+      '<span class="tx">'+ct(c,st)+'</span>'+tz(fx,on||(deal&&isRoast(c,st)))+(on&&pickN(st.q)>1?'<span class="ord">'+(o+1)+'</span>':'')+'</button>';
   }).join("")+'</div>';
 }
 function waitHtml(st,need){
@@ -787,6 +890,9 @@ function waitHtml(st,need){
     return '<div class="wp'+(ok?" ok":"")+'"><span>'+p.av+'</span><span>'+esc(p.name)+'</span><span class="st">'+(ok?"✓":"…")+'</span></div>';
   }).join("")+'</div>';
 }
+const subFx=(s,st)=>s.c.map(c=>aFx(c,st)).find(Boolean)||"";
+const subCls=(s,st)=>(s.c.some(c=>isRoast(c,st))?" roast":"")+(subFx(s,st)?" hasfx":"");
+const setHtml=(el,h)=>{ if(el._h!==h){ el._h=h; el.innerHTML=h; } };      // nur bei Änderung neu zeichnen, sonst reißen laufende Animationen ab
 const nameList=ps=>{ const n=ps.map(p=>esc(p.name)); return n.length>3 ? n.slice(0,3).join(", ")+" +"+(n.length-3) : n.join(", "); };
 function renderGame(st){
   const me=myP(st), iAmJudge=st.judge===ME_ID, judge=st.players.find(p=>p.id===st.judge)||{name:"?",av:"👑"};
@@ -840,8 +946,8 @@ function renderGame(st){
     main='<div class="subs'+(n>1?" one":"")+'">'+st.subs.map((s,i)=>{
       if(!s.s) return '<div class="sub down'+(iAmJudge?" tap":"")+'" data-flip="'+i+'">?</div>';
       const fresh=!seenShown.has(i); seenShown.add(i);
-      return '<div class="sub up'+(st.focus===i?" focus":"")+(fresh?" flipin":"")+'" data-focus="'+i+'">'+
-        s.c.map(c=>'<div class="part">'+ct(c,st)+'</div>').join("")+(s.pid===ME_ID?'<span class="mine">deine</span>':'')+'</div>';
+      return '<div class="sub up'+(st.focus===i?" focus":"")+subCls(s,st)+(fresh?" flipin":"")+'" data-focus="'+i+'">'+
+        s.c.map(c=>'<div class="part tx">'+ct(c,st)+'</div>').join("")+tz(subFx(s,st),fresh||st.focus===i)+(s.pid===ME_ID?'<span class="mine">deine</span>':'')+'</div>';
     }).join("")+'</div>';
     if(iAmJudge) bar=all ? '<button class="btn yel" data-act="pick" '+(f?"":"disabled")+'>👑 Diese Antwort gewinnt</button>'
                          : '<button class="btn" data-act="flipnext">Nächste aufdecken ('+shown+'/'+st.subs.length+')</button>';
@@ -852,17 +958,18 @@ function renderGame(st){
     const order=st.subs.map((s,i)=>({s,i})).sort((a,b)=>(b.i===w.i)-(a.i===w.i));
     main='<div class="secl">Wer hat was verbrochen?</div><div class="subs'+(n>1?" one":"")+'">'+order.map(o=>{
       const pl=st.players.find(p=>p.id===o.s.pid);
-      return '<div class="sub up'+(o.i===w.i?" win":"")+'">'+o.s.c.map(c=>'<div class="part">'+ct(c,st)+'</div>').join("")+
+      return '<div class="sub up'+(o.i===w.i?" win":"")+subCls(o.s,st)+'">'+o.s.c.map(c=>'<div class="part tx">'+ct(c,st)+'</div>').join("")+tz(subFx(o.s,st),o.i===w.i)+
         '<div class="by"><span>'+(pl?pl.av:"👻")+'</span><span>'+esc(o.s.nm)+(o.i===w.i?" 👑":"")+'</span></div></div>';
     }).join("")+'</div>';
     bar=me ? '<button class="btn" data-act="next">'+(st.final?"Zur Siegerehrung 🏆":"Nächste Runde →")+'</button>' : "";
   }
   lastSpeak=qPlain(st.q,fill,st);
   const q=$("g-q");
-  q.innerHTML='<div>'+qHtml(st.q,fill,st)+'</div><div class="foot"><span>'+(n>1?"Lege "+n+" Karten":"Niveaulimbo")+'</span><button class="spk" data-act="speak" aria-label="Vorlesen">🔊</button></div>';
+  setHtml(q,'<div class="tx">'+qHtml(st.q,fill,st)+'</div>'+tz(qFx(st.q),true)+'<div class="foot"><span>'+(st.q<0?"🎯 Persönlich":"Niveaulimbo")+(n>1?" · lege "+n+" Karten":"")+'</span><button class="spk" data-act="speak" aria-label="Vorlesen">🔊</button></div>');
+  q.classList.toggle("roast",st.q<0);
   q.classList.toggle("in",newRound);
   $("g-status").innerHTML=status;
-  $("g-main").innerHTML=main;
+  setHtml($("g-main"),main);
   $("g-bar").innerHTML=bar;
 }
 function renderEnd(st){
@@ -1067,6 +1174,17 @@ $("btn-join").onclick=()=>{
 $("btn-own").onclick=()=>{ INVITE=null; setUrl(null); setHomeMode(); refreshResume(); };
 $("inp-name").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btn-main").click(); });
 $("inp-code").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btn-join").click(); });
+
+/* Kostprobe auf dem Startbildschirm */
+const DEMO=[["Warum bin ich so klebrig?","Ein nasser Furz"],["Was hat den Kindergeburtstag ruiniert?","Oma auf Ecstasy"],["Mein Therapeut sagt, mein eigentliches Problem ist _.","Mamas Tinder-Profil"],
+  ["Woran denke ich beim Sex?","Die Steuererklärung"],["Was gibt es heute in der Kantine?","Ein Mettigel"],["Meine geheime Superkraft: _.","Sackschweiß"]];
+let demoI=Math.floor(Math.random()*DEMO.length);
+function demo(){
+  if(!$("scr-home").classList.contains("on") || document.hidden) return;
+  const [q,a]=DEMO[demoI++%DEMO.length];
+  $("demo").innerHTML='<div class="dq">'+esc(q).replace("_",'<span style="display:inline-block;width:2.4em;border-bottom:3px solid"></span>')+'</div><div class="da in"><span class="tx">'+esc(a)+'.</span>'+tz(NL_fx(a),true)+'</div>';
+}
+demo(); if(!reduceMotion) setInterval(demo,5200);
 
 /* Start: Einladungslink erkennen, nach Neuladen nahtlos weitermachen */
 $("inp-name").value=LS.get("nl_name")||"";
