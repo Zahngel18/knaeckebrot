@@ -3,7 +3,7 @@
    Antworten: ohne Punkt am Ende (den setzt das Spiel auf der Karte selbst) und so, dass sie in viele Lücken passen.
    Stil: kurz und trocken schlägt ausformuliert. Banale Karten gehören dazu – sie machen die finsteren erst böse.
    Bei Änderungen NL_DV hochzählen, damit alle Mitspieler denselben Stapel laden. */
-const NL_DV = 4;
+const NL_DV = 5;
 
 const NL_Q = [
   "Was hat Oma wirklich im Keller versteckt?",

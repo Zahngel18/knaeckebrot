@@ -26,7 +26,8 @@ Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name
 - Einer macht eine Runde auf und teilt den Link (AirDrop, WhatsApp) oder zeigt den QR-Code – wer den Link öffnet, sitzt direkt am Tisch
 - Jede Runde ist jemand Boss, liest die Frage vor und krönt die beste (schlimmste) Antwortkarte
 - In der Lobby: Punkte zum Sieg, „Kollege Zufall" als blinder Mitspieler, eigene Karten für Insider, das „Abgrund-Paket" mit den wirklich finsteren Karten und „Persönlich werden" – Karten mit den Namen der Mitspieler
-- Karten stehen in `niveaulimbo/karten.js` und lassen sich dort einfach ergänzen
+- **Texting-Modus 💬** (in der Lobby umschaltbar): Statt der Frage kommt eine Chatnachricht von Mama, Chef oder Bestatter. Geantwortet wird mit einer Antwortkarte oder selbst getippt („Selbst tippen" lässt sich abschalten), die gottloseste Antwort gewinnt
+- Karten stehen in `niveaulimbo/karten.js`, Nachrichten und Antworten für den Texting-Modus in `niveaulimbo/nachrichten.js`. Beides lässt sich dort einfach ergänzen, danach `NL_DV` in `karten.js` hochzählen
 
 ## Tic Tac Tschüss
 
