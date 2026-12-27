@@ -14,8 +14,8 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;height:100%;}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(circle at 50% 20%, var(--felt) 0%, var(--bg) 75%);
+    font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(circle at 50% 30%, #1f7a43 0%, #145231 45%, #0a2c1a 100%) fixed;
     color:var(--txt); min-height:100dvh; overscroll-behavior:none;
   }
   .scr{display:none; min-height:100dvh; flex-direction:column;}
@@ -45,63 +45,152 @@
   .logo{font-size:3.2rem; text-align:center; margin-top:8vh;}
   .hub-link{color:var(--dim); text-align:center; font-size:.85rem; padding:6px; text-underline-offset:3px;}
 
-  /* Karten */
+  /* Karten: großer Wert oben links, damit er auch überlappt lesbar bleibt */
   .card{
-    width:58px; height:82px; border-radius:8px; background:var(--card); color:var(--ink);
-    position:relative; box-shadow:0 2px 5px rgba(0,0,0,.45); flex:none; user-select:none;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    font-weight:800; border:2px solid transparent; transition:transform .12s;
+    --w:60px; --h:86px; --rk:1.75rem; --st:1.05rem; --pip:27px;
+    width:var(--w); height:var(--h); border-radius:9px; color:var(--ink);
+    background:linear-gradient(160deg,#fffefb 0%,#f6f1e4 100%);
+    position:relative; box-shadow:0 1px 0 #cfc7b2, 0 3px 7px rgba(0,0,0,.4); flex:none; user-select:none; -webkit-user-select:none;
+    font-weight:800; transition:transform .12s, opacity .15s, filter .15s;
   }
-  .card .rk{font-size:1.65rem; line-height:1; letter-spacing:-.02em;}
-  .card .st{font-size:1.05rem; line-height:1;}
+  .card .ix{position:absolute; left:5px; top:4px; display:flex; flex-direction:column; align-items:center; line-height:1;}
+  .card .rk{font-size:var(--rk); line-height:.95; letter-spacing:-.07em;}
+  .card .st{font-size:var(--st); line-height:1;}
+  .card .pip{position:absolute; right:5px; bottom:4px; font-size:var(--pip); line-height:1; opacity:.9;}
+  .card .pip svg{display:block; width:var(--pip); height:var(--pip);}
   .card.red{color:var(--red);}
-  .card.joker{color:#6a1b9a;}
-  .card.sel{transform:translateY(-12px); border-color:var(--accent); box-shadow:0 0 0 2px var(--accent),0 6px 10px rgba(0,0,0,.5);}
-  .card.back{background:repeating-linear-gradient(45deg,#7a1f2b 0 6px,#8d2b38 6px 12px); border:3px solid #fdfdf8;}
-  .card.mini{width:34px; height:48px; border-radius:5px;}
-  .card.mini .rk{font-size:1.02rem;} .card.mini .st{font-size:.7rem;}
-  .card.mid{width:46px; height:64px;}
-  .card.mid .rk{font-size:1.3rem;} .card.mid .st{font-size:.85rem;}
-  .card.disabled{opacity:.45;}
-  .fan{display:flex; flex-wrap:wrap; gap:6px; justify-content:center;}
-  .hand-scroll{display:flex; gap:6px; overflow-x:auto; padding:14px 4px 6px; -webkit-overflow-scrolling:touch;}
+  .card.joker{color:#6a1b9a; background:linear-gradient(150deg,#fff6d8,#f3dcff);}
+  .card.joker .big{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:calc(var(--w)*.72);}
+  .card.sp2 .pip{color:#2574d8;} .card.sp3 .pip{color:#1693a8;} .card.sp7 .pip{color:#7a4bd1;}
+  .card.sp8 .pip{color:#d9342b;} .card.sp10 .pip{color:#ee7411;}
+  .card.sel{transform:translateY(-13px); box-shadow:0 0 0 3px var(--accent),0 8px 14px rgba(0,0,0,.5);}
+  /* Rückseite: eine Scheibe Knäckebrot */
+  .card.back{
+    border:3px solid #fdf6e3;
+    background:
+      radial-gradient(circle at 50% 50%, #8a5524 0 1.3px, transparent 1.9px) 0 0/9px 9px,
+      linear-gradient(150deg,#e3b06a,#c98a42);
+  }
+  .card.mini{--w:28px; --h:40px; --rk:1.08rem; --st:.74rem; border-radius:6px;}
+  .card.mini .ix{inset:0; justify-content:center; gap:1px;}
+  .card.mini .pip{display:none;}
+  .card.mini.back{border-width:2px;}
+  .card.mid{--w:50px; --h:71px; --rk:1.45rem; --st:.9rem; --pip:21px;}
+  .card.pc{--w:70px; --h:100px; --rk:2.05rem; --st:1.2rem; --pip:32px; border-radius:11px;}
+  .card.disabled{filter:brightness(.86);}
+  .card.nogo{filter:brightness(.68) saturate(.7);}
+  .card.throw{animation:throwglow .8s ease-in-out infinite; z-index:3;}
+  @keyframes throwglow{
+    0%,100%{transform:translateY(-6px); box-shadow:0 0 0 3px #59d5ff,0 0 10px rgba(89,213,255,.5);}
+    50%{transform:translateY(-14px); box-shadow:0 0 0 3px #59d5ff,0 0 24px rgba(89,213,255,.95);}
+  }
+  .card.fresh{animation:drawn .42s cubic-bezier(.2,.9,.3,1.15) backwards;}
+  @keyframes drawn{from{transform:translateY(-90px) rotate(-14deg) scale(.7); opacity:0;}}
+  .hand-scroll{display:flex; overflow-x:auto; padding:18px 6px 8px; -webkit-overflow-scrolling:touch; min-height:112px; scrollbar-width:none;}
+  .hand-scroll::-webkit-scrollbar{display:none;}
+  .hand-scroll .card:first-child{margin-left:auto;} .hand-scroll .card:last-child{margin-right:auto;}
 
   /* Spieltisch */
-  #scr-game .wrap{padding:8px 10px; gap:6px;}
-  .topbar{display:flex; align-items:center; gap:8px; font-size:.8rem; flex-wrap:wrap;}
-  .opps{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; padding:4px 0; max-height:34vh; overflow-y:auto;}
+  #scr-game{height:100dvh; min-height:0;}
+  #scr-game .wrap{padding:8px 10px 0; gap:6px; min-height:0;}
+  #scr-game .wrap>*{flex-shrink:0;}
+  .topbar{display:flex; align-items:center; gap:6px; font-size:.8rem;}
+  .topbar .badge{padding:4px 9px; white-space:nowrap;}
+  .opps{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; padding:3px 2px; overflow-y:auto; scrollbar-width:none;}
+  #scr-game .wrap>.opps{flex:0 1 auto; min-height:88px;}
   .opp{
-    flex:1 1 96px; min-width:96px; max-width:172px; background:rgba(0,0,0,.22); border-radius:12px; padding:6px;
-    border:2px solid transparent;
+    position:relative; flex:1 1 108px; min-width:108px; max-width:172px; background:rgba(0,0,0,.24); border-radius:13px; padding:5px 6px;
+    border:2px solid transparent; transition:border-color .2s, background .2s;
   }
-  .opp.turn{border-color:var(--accent); background:rgba(245,197,66,.12);}
-  .opp .nm{font-size:.8rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .opp .cnt{font-size:.7rem; color:var(--dim);}
-  .opp .cards{display:flex; gap:3px; margin-top:4px;}
+  .opp.turn{border-color:var(--accent); background:rgba(245,197,66,.16); box-shadow:0 0 16px rgba(245,197,66,.25);}
+  .opp .hd{display:flex; align-items:center; gap:6px; min-width:0;}
+  .opp .nm{flex:1; min-width:0; font-size:.84rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .opp .hc{font-size:.74rem; font-weight:800; background:rgba(0,0,0,.32); border-radius:8px; padding:2px 5px; white-space:nowrap;}
+  .opp .cnt{font-size:.7rem; color:var(--dim); margin-top:3px;}
   .opp.out{opacity:.55;}
+  .opp.skip{border-color:var(--danger); background:rgba(239,83,80,.16);}
+  .opp .stop{position:absolute; left:50%; bottom:7px; transform:translateX(-50%) rotate(-5deg); background:var(--danger); color:#fff; font-size:.7rem; font-weight:900; border-radius:8px; padding:3px 8px; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.45); z-index:3;}
+  /* Tischplatz: offene Karte liegt auf der verdeckten */
+  .slots{display:flex; gap:2px; justify-content:center; margin-top:5px; min-height:44px;}
+  .slot{position:relative; width:31px; height:44px; flex:none;}
+  .slot .card{position:absolute;} .slot .card.back{left:3px; top:4px;} .slot .card.up{left:0; top:0;}
+  .slot.m{width:55px; height:76px;} .slot.m .card.back{left:5px; top:5px;}
+
   .table-mid{
-    display:flex; align-items:center; justify-content:center; gap:18px; padding:10px 0;
-    min-height:110px;
+    display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 8px 10px; margin:2px 0; position:relative;
+    border-radius:80px; border:2px solid rgba(245,197,66,.22);
+    background:radial-gradient(closest-side, rgba(255,255,255,.1), rgba(0,0,0,.12) 100%); box-shadow:inset 0 2px 22px rgba(0,0,0,.35);
   }
-  .pilewrap{position:relative;}
-  .pilecnt{position:absolute; bottom:-8px; right:-8px; background:var(--accent); color:#3a2c00; font-size:.7rem; font-weight:800; border-radius:99px; padding:2px 7px;}
-  .effhint{position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%); font-size:.7rem; color:var(--dim); white-space:nowrap;}
-  .deckwrap{position:relative;}
-  #log{
-    text-align:center; font-size:.82rem; color:var(--dim); min-height:2.4em; padding:0 6px;
-  }
+  .deckwrap{position:relative; flex:none; width:54px; text-align:center;}
+  .pilecnt{position:absolute; bottom:-7px; right:-6px; background:var(--accent); color:#3a2c00; font-size:.7rem; font-weight:900; border-radius:99px; padding:2px 7px; z-index:9;}
+  .pilecol{display:flex; flex-direction:column; align-items:center; gap:9px;}
+  .pilewrap{position:relative; width:226px; height:116px;}
+  .pilewrap .card{position:absolute; transform:rotate(var(--r,0deg));}
+  .pilewrap .card.under{filter:brightness(.56) saturate(.75);}
+  /* 3 = durchsichtig: Glaskarte, die zählende Karte darunter leuchtet */
+  .pilewrap .card.sp3.glass{background:linear-gradient(150deg,rgba(226,246,255,.86),rgba(168,217,238,.7)); box-shadow:0 0 0 1px rgba(255,255,255,.75),0 3px 9px rgba(0,0,0,.35);}
+  .pilewrap .card.counts{filter:none; box-shadow:0 0 0 3px var(--accent),0 0 14px rgba(245,197,66,.6);}
+  .pilewrap .card.in{animation:flyin .34s cubic-bezier(.2,.8,.3,1.05) backwards;}
+  @keyframes flyin{from{transform:translate(var(--fx),var(--fy)) rotate(-28deg) scale(.7); opacity:.2;}}
+  .pilewrap .card.burnt{filter:grayscale(.7) brightness(.55); opacity:.5;}
+  .pileempty{position:absolute; left:50%; top:8px; margin-left:-35px; width:70px; height:100px; border-radius:11px; border:2px dashed rgba(255,255,255,.28); display:flex; align-items:center; justify-content:center; font-size:1.9rem;}
+  .pileempty.hot{border-color:transparent; z-index:8;}
+  .rule{font-size:.82rem; font-weight:800; background:rgba(0,0,0,.4); border-radius:99px; padding:5px 13px; white-space:nowrap;}
+  .rule b{color:var(--accent);}
+  .rule.le{background:#5b35a8;} .rule.le b{color:#fff;}
+  .rule.any{background:rgba(102,187,106,.28);}
+  .flyaway{position:fixed; z-index:70; pointer-events:none; margin:0; transition:transform .45s ease-in, opacity .45s ease-in;}
+  #log{text-align:center; font-size:.8rem; color:var(--dim); min-height:2.5em; padding:0 6px; line-height:1.25; display:flex; align-items:center; justify-content:center; text-wrap:balance;}
   #turnbanner{
     text-align:center; font-weight:800; border-radius:12px; padding:8px; font-size:.95rem;
-    background:rgba(0,0,0,.25);
+    background:rgba(0,0,0,.28);
   }
   #turnbanner.me{background:var(--accent); color:#3a2c00; animation:pulse 1.2s infinite;}
+  #turnbanner.thr{background:#59d5ff; color:#052a38;}
+  #turnbanner.stop{background:var(--danger); color:#fff;}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
-  .myarea{background:rgba(0,0,0,.22); border-radius:16px 16px 0 0; padding:8px 8px calc(10px + env(safe-area-inset-bottom)); margin:0 -10px;}
-  .mytable{display:flex; gap:14px; justify-content:center; margin-bottom:4px;}
-  .mytable .grp{text-align:center;}
-  .mytable .lbl{font-size:.62rem; color:var(--dim); text-transform:uppercase; letter-spacing:.06em;}
-  .mytable .cards{display:flex; gap:5px; margin-top:3px;}
-  .btnrow{display:flex; gap:8px; margin-top:8px;}
+  .myarea{background:rgba(0,0,0,.28); border-radius:20px 20px 0 0; border-top:1px solid rgba(255,255,255,.1); padding:9px 8px calc(10px + env(safe-area-inset-bottom)); margin:0 -10px;}
+  .mytable{display:flex; justify-content:center;}
+  .mytable .slots{margin-top:0; gap:9px;}
+  .btnrow{display:flex; gap:8px; margin-top:6px;}
+  button.thr{background:#59d5ff; color:#052a38;}
+  .stamp{
+    position:fixed; left:50%; top:40%; z-index:85; padding:10px 20px; border-radius:16px; border:4px solid #fff; color:#fff;
+    font-weight:900; font-size:1.7rem; white-space:nowrap; background:var(--danger); box-shadow:0 10px 34px rgba(0,0,0,.5);
+    animation:stamp 1.25s ease-out forwards;
+  }
+  .stamp.t{background:#1291c4; font-size:1.3rem;}
+  @keyframes stamp{
+    0%{transform:translate(-50%,-50%) rotate(-9deg) scale(2.3); opacity:0}
+    18%{transform:translate(-50%,-50%) rotate(-9deg) scale(1); opacity:1}
+    75%{transform:translate(-50%,-50%) rotate(-9deg) scale(1); opacity:1}
+    100%{transform:translate(-50%,-70%) rotate(-9deg) scale(.95); opacity:0}
+  }
+  @media (max-width:350px){ .pilewrap{width:196px;} .table-mid{gap:6px;} #g-joker{display:none;} }
+  /* Niedrige Bildschirme (Handy mit Browserleisten): alles etwas kompakter, damit die Knöpfe sichtbar bleiben */
+  @media (max-height:720px){
+    .card{--w:54px; --h:76px; --rk:1.6rem; --st:.95rem; --pip:23px;}
+    .card.mid{--w:44px; --h:61px; --rk:1.3rem; --st:.8rem; --pip:18px;}
+    .card.pc,.pileempty{--w:60px; --h:86px; width:60px; height:86px;} .card.pc{--rk:1.8rem; --st:1.05rem; --pip:27px;}
+    .pileempty{margin-left:-30px;}
+    .slot.m{width:49px; height:66px;}
+    .pilewrap{height:98px;} .pilecol{gap:5px;} .table-mid{padding:8px; margin:0;}
+    .rule{padding:4px 12px; font-size:.78rem;}
+    .hand-scroll{min-height:0; padding:16px 6px 5px;}
+    .myarea{padding-top:7px;} #turnbanner{padding:6px;} .btnrow button{padding:11px 12px;}
+    #log{min-height:2.4em; font-size:.76rem;}
+    button.mini{padding:6px 11px;}
+  }
+  @media (max-height:600px){
+    #scr-game .wrap{gap:4px; padding-top:5px;} .card{--w:50px; --h:68px; --rk:1.45rem; --st:.85rem; --pip:19px;}
+    .card.mid{--w:40px; --h:54px; --rk:1.15rem; --st:.72rem; --pip:15px;} .slot.m{width:45px; height:59px;}
+    .btnrow button{padding:9px 10px;} #turnbanner{padding:4px;} .hand-scroll{padding-top:14px;}
+    #log{min-height:1.2em;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card.throw{animation:none; transform:translateY(-10px); box-shadow:0 0 0 3px #59d5ff;}
+    .card.fresh,.pilewrap .card.in{animation:none;}
+  }
 
   /* Overlays */
   .ovl{position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:flex-end; justify-content:center; z-index:50;}
@@ -231,7 +320,7 @@
     <div class="opps" id="opps"></div>
     <div class="table-mid">
       <div class="deckwrap" id="deckwrap"></div>
-      <div class="pilewrap" id="pilewrap"></div>
+      <div class="pilecol"><div class="pilewrap" id="pilewrap"></div><div class="rule" id="rule"></div></div>
     </div>
     <div id="log"></div>
     <div id="turnbanner"></div>
@@ -254,14 +343,16 @@
     <hr>
     <p><span class="k">Ablauf:</span> Reihum legst du eine Karte (oder mehrere <b>gleiche</b>) auf den Stapel. Sie muss <b>gleich hoch oder höher</b> sein als die oberste Karte. Danach ziehst du vom Nachziehstapel auf 3 Handkarten auf, solange er reicht.</p>
     <p>Kannst (oder willst) du nicht legen → <b>Stapel aufnehmen</b>, und der Nächste ist dran.</p>
+    <p>⚡ <b>Nachwerfen:</b> Hast du gelegt und noch eine <b>gleiche</b> Karte (oder ziehst gerade eine nach), darfst du sie hinterherwerfen, <b>solange der nächste Spieler noch nichts gemacht hat</b>. Passende Karten leuchten blau – einfach antippen!</p>
     <p>Reihenfolge: 3 &lt; 4 &lt; … &lt; 10 &lt; Bube &lt; Dame &lt; König &lt; Ass</p>
     <hr>
     <p><span class="k">Spezialkarten:</span></p>
     <p>🂢 <b>2</b> – darf <b>immer</b> gelegt werden und setzt den Stapel zurück: Danach darf jede beliebige Karte gelegt werden.</p>
     <p>🂣 <b>3</b> – ist <b>durchsichtig</b>: Sie darf immer gelegt werden, und für den Nächsten zählt die Karte <b>darunter</b> weiter.</p>
     <p>🂧 <b>7</b> – <b>drunter legen!</b> Der Nächste muss eine 7 oder <b>niedriger</b> legen (Spezialkarten gehen immer).</p>
+    <p>⛔ <b>8</b> – <b>aussetzen!</b> Der nächste Spieler wird übersprungen. Zwei 8er = zwei Spieler setzen aus, auch wenn du die zweite nachwirfst. Sind alle anderen übersprungen (z.&nbsp;B. zu zweit), bist du nochmal dran. Legen darfst du die 8 nur, wenn sie passt.</p>
     <p>🂪 <b>10</b> – darf <b>immer</b> gelegt werden und <b>brennt den Stapel ab</b> (er kommt aus dem Spiel). Du darfst sofort nochmal legen!</p>
-    <p>✨ <b>Vier gleiche</b> Karten oben auf dem Stapel brennen ihn ebenfalls ab.</p>
+    <p>✨ <b>Vier gleiche</b> Karten oben auf dem Stapel brennen ihn ebenfalls ab – auch per Nachwerfen. Dann bist du nochmal dran.</p>
     <p>🃏 <b>Joker</b> (falls aktiviert) – zählt wie eine 2. Zusätzlich darfst du nach dem Legen <b>zwei offene Karten auf dem Tisch tauschen</b> (z.&nbsp;B. eine deiner offenen gegen die eines Mitspielers). Ein einmal gelegter Joker <b>fliegt aus dem Spiel</b> – wer den Stapel aufnimmt, bekommt ihn nicht auf die Hand.</p>
     <hr>
     <p><span class="k">Endphase:</span> Sind Nachziehstapel <b>und</b> deine Hand leer, spielst du deine <b>offenen</b> Karten. Sind auch die weg, ziehst du <b>blind</b> eine deiner verdeckten Karten: Passt sie – Glück gehabt! Passt sie nicht, nimmst du den ganzen Stapel auf.</p>
@@ -376,6 +467,14 @@ function confettiFx(strong){
   }
   vib(strong?[140,70,140,70,220]:[90,60,120]);
 }
+function stampFx(txt,cls){
+  const s=document.createElement("div"); s.className="stamp "+(cls||""); s.textContent=txt; spawnFx(s,1300);
+}
+/* Rechteck eines Spielers auf dem Bildschirm (Quelle/Ziel für fliegende Karten) */
+function seatRect(pid){
+  const el=pid===ME_ID?$("myhand"):[...document.querySelectorAll("#opps .opp")].find(e=>e.dataset.pid===pid);
+  return el?el.getBoundingClientRect():null;
+}
 function playFx(types, strong){
   if(!types) return;
   if(types.includes("joker")) jokerFx();
@@ -383,15 +482,27 @@ function playFx(types, strong){
   if(types.includes("win")) setTimeout(()=>confettiFx(!!strong), 120);
 }
 
+function rankName(v){ return v===15?"Joker":(v<=10?String(v):NAMES[v]); }
 function cardLabel(c){ return c.v===15?"🃏 Joker":( (c.v<=10?c.v:NAMES[c.v]) + SUITS[c.s] ); }
+/* Sonderkarten tragen unten rechts ein Symbol für ihre Wirkung, Bildkarten eine Figur, alle anderen ihre Farbe. */
+const ico=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const ICONS={
+  2: ico('<path d="M19 12.5a7 7 0 1 1-2.1-5.4L19.5 9.500M19.500 4v5.500H14"/>'),
+  3: ico('<path d="M2.500 12S6 5.800 12 5.800 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.600"/>'),
+  7: ico('<path d="M12 4v15M5.500 12.500 12 19l6.500-6.500"/>'),
+  8: ico('<circle cx="12" cy="12" r="8.800"/><path d="M6 6l12 12"/>'),
+  10:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.600 1.800c.5 4 6 6 6 12a6.600 6.600 0 0 1-13.200 0c0-2.900 1.500-4.700 2.900-6.200.2 1.900.9 2.900 2 3.300.3-3.200 0-6.200 2.300-9.100z"/></svg>'
+};
+const FACES={11:"♞",12:"♛",13:"♚"};
 function mkCard(c, cls){
   const d=document.createElement("div");
   d.className="card "+(cls||"");
   if(c===null){ d.classList.add("back"); return d; }
-  if(c.v===15){ d.classList.add("joker"); d.innerHTML='<span class="rk">🃏</span>'; return d; }
+  if(c.v===15){ d.classList.add("joker"); d.innerHTML='<span class="big">🃏</span>'; return d; }
   if(c.s===1||c.s===2) d.classList.add("red");
-  const v=c.v<=10?c.v:NAMES[c.v];
-  d.innerHTML='<span class="rk">'+v+'</span><span class="st">'+SUITS[c.s]+'</span>';
+  if(ICONS[c.v]) d.classList.add("sp"+c.v);
+  d.innerHTML='<span class="ix"><span class="rk">'+rankName(c.v)+'</span><span class="st">'+SUITS[c.s]+'\uFE0E</span></span>'
+    +'<span class="pip">'+(ICONS[c.v]||(FACES[c.v]||SUITS[c.s])+'\uFE0E')+'</span>';
   return d;
 }
 
@@ -409,11 +520,13 @@ if(VAMOS){ $("inp-name").readOnly = true; $("lnk-hub").style.display = "none"; }
 
 /* ================= MQTT-Verbindung ================= */
 /* Der erste Buchstabe des Spiel-Codes bestimmt den Broker, damit alle auf demselben landen. */
-const BROKERS=[
+let BROKERS=[
   {key:"K", url:"wss://broker.emqx.io:8084/mqtt"},
   {key:"H", url:"wss://broker.hivemq.com:8884/mqtt"},
   {key:"M", url:"wss://test.mosquitto.org:8081/mqtt"}
 ];
+/* Nur für lokale Tests: eigener Broker per ?broker=ws://… */
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && QP.get("broker")) BROKERS=[{key:"L", url:QP.get("broker")}];
 let client=null, ROOM=null, IS_HOST=false;
 const T_STATE=c=>"kb26/"+c+"/s", T_ACT=c=>"kb26/"+c+"/a";
 
@@ -471,7 +584,7 @@ function handleAction(a){
       break; }
     case "tolobby":
       if(a.pid===HS.hostId){
-        HS.phase="lobby"; HS.ranks=[]; HS.knck=null; HS.jokerSwap=null; HS.pile=[]; HS.deck=[];
+        HS.phase="lobby"; HS.ranks=[]; HS.knck=null; HS.jokerSwap=null; HS.pile=[]; HS.pg=[]; HS.last=null; HS.deck=[];
         HS.players.forEach(x=>{ x.hand=[]; x.open=[]; x.blind=[]; x.ready=false; x.out=false; });
         HS.log=""; publishState();
       } break;
@@ -487,10 +600,11 @@ function handleAction(a){
     case "play":      doPlay(p,a,"hand"); break;
     case "playOpen":  doPlay(p,a,"open"); break;
     case "playBlind": doBlind(p,a); break;
+    case "throw":     doThrow(p,a); break;
     case "pickup":
       if(turnOf(p) && HS.pile.length && srcOf(p)!=="blind"){
         const jn=HS.pile.filter(c=>c.v===15).length;
-        p.hand.push(...HS.pile.filter(c=>c.v!==15)); HS.pile=[];
+        takePile(p);
         HS.log=p.name+" nimmt den Stapel auf 😬"+(jn?" (🃏 fliegt aus dem Spiel)":"");
         advance(); publishState();
       } break;
@@ -525,6 +639,7 @@ function removePlayer(i){
   HS.ranks=(HS.ranks||[]).filter(n=>n!==p.name);
   HS.players.splice(i,1);
   if(HS.jokerSwap && !HS.players.some(x=>x.id===HS.jokerSwap.pid)) HS.jokerSwap=null;
+  if(HS.last && HS.last.pid===p.id) HS.last=null;
   if(HS.turn>i) HS.turn--;
   if(HS.turn>=HS.players.length) HS.turn=0;
   if(HS.phase==="swap"){
@@ -536,7 +651,7 @@ function removePlayer(i){
   }
 }
 function deal(){
-  HS.deck=makeDeck(); HS.pile=[]; HS.ranks=[]; HS.jokerSwap=null;
+  HS.deck=makeDeck(); HS.pile=[]; HS.pg=[]; HS.last=null; HS.ranks=[]; HS.jokerSwap=null;
   for(const p of HS.players){ p.ready=false; p.out=false;
     p.blind=HS.deck.splice(0,3); p.open=HS.deck.splice(0,3); p.hand=HS.deck.splice(0,3); }
   HS.phase="swap";
@@ -568,22 +683,43 @@ function canPlayOn(v,pile){
 }
 function canBeat(v){ return canPlayOn(v,HS.pile); }
 function turnOf(p){ return p && HS.phase==="play" && !HS.jokerSwap && HS.players[HS.turn] && HS.players[HS.turn].id===p.id; }
-function srcOf(p){ return p.hand.length?"hand":(HS.deck.length?"hand":(p.open.length?"open":"blind")); }
+function srcIn(st,p){ return p.hand.length?"hand":(st.deck.length?"hand":(p.open.length?"open":"blind")); }
+function srcOf(p){ return srcIn(HS,p); }
+/* Nachwerfen: Wer zuletzt gelegt hat, darf gleiche Karten nachlegen, bis der nächste Spieler handelt.
+   Liefert die Plätze der passenden Karten (Hand, in der Endphase die offenen). */
+function throwable(st,p){
+  const l=st.last;
+  if(!p || p.out || st.phase!=="play" || st.jokerSwap || !l || !l.v || l.burned || l.pid!==p.id) return [];
+  if(!st.players[st.turn] || st.players[st.turn].id===p.id) return [];   // selbst dran: ganz normal legen
+  const src=srcIn(st,p); if(src==="blind") return [];
+  return p[src].map((c,i)=>c && c.v===l.v?i:-1).filter(i=>i>=0);
+}
 function activeCount(){ return HS.players.filter(p=>!p.out).length; }
-function advance(){
-  if(activeCount()<=1){ endGame(); return; }
-  let i=HS.turn;
-  do{ i=(i+1)%HS.players.length; }while(HS.players[i].out);
-  HS.turn=i;
+/* Weiter zum nächsten Spieler; skip = so viele Mitspieler setzen aus (8er).
+   Niemand überspringt sich selbst: Sind alle anderen übersprungen, ist man nochmal dran. */
+function advance(skip){
+  if(activeCount()<=1){ endGame(); return []; }
+  const n=HS.players.length, from=HS.turn, order=[];
+  for(let k=1;k<n;k++){ const i=(from+k)%n; if(!HS.players[i].out) order.push(i); }
+  skip=skip||0;
+  const again=!HS.players[from].out && skip>=order.length;
+  HS.turn=again ? from : order[skip%order.length];
+  return order.slice(0,skip).map(i=>HS.players[i]);
 }
-function stayOrAdvance(p,{burn,joker}){
-  if(activeCount()<=1){ endGame(); return; }
-  if(p.out){ if(HS.players[HS.turn].id===p.id) advance(); return; }
-  if(burn){ /* selber Spieler nochmal */ return; }
-  if(joker && HS.players.some(x=>x.open.length)){ HS.jokerSwap={pid:p.id}; return; }
-  advance();
+function stayOrAdvance(p,{burn,joker,skip}){
+  if(activeCount()<=1){ endGame(); return []; }
+  if(p.out) return advance(skip);
+  if(burn) return [];                       // selber Spieler nochmal
+  if(joker && HS.players.some(x=>x.open.length)){ HS.jokerSwap={pid:p.id}; return []; }
+  return advance(skip);
 }
-function burnPile(){ HS.pile=[]; }
+function burnPile(){ HS.pile=[]; HS.pg=[]; }
+function takePile(p){   // Stapel auf die Hand; Joker fliegen raus
+  const n=HS.pile.length;
+  p.hand.push(...HS.pile.filter(c=>c.v!==15)); HS.pile=[]; HS.pg=[];
+  HS.last={id:nextMove(), pid:p.id, pick:n};
+}
+function nextMove(){ return HS.mv=(HS.mv||0)+1; }
 function finishCheck(p){
   if(!p.out && p.hand.length===0 && p.open.length===0 && p.blind.length===0 && HS.deck.length===0){
     p.out=true; HS.ranks.push(p.name);
@@ -597,57 +733,73 @@ function endGame(){
   if(last){ HS.ranks.push(last.name); HS.knck=last.name; }
   HS.phase="end";
 }
-function doPlay(p,a,src){
-  if(!turnOf(p) || !Array.isArray(a.idxs) || !a.idxs.length) return;
-  if(srcOf(p)!==src) return;
-  const arr=src==="hand"?p.hand:p.open;
-  const idxs=[...new Set(a.idxs)].filter(i=>arr[i]!=null);
-  if(idxs.length!==a.idxs.length) return;
+function pickCards(arr,list){   // gültige, verschiedene Plätze mit gleichem Kartenwert
+  if(!Array.isArray(list) || !list.length) return null;
+  const idxs=[...new Set(list)].filter(i=>arr[i]!=null);
+  if(idxs.length!==list.length || !idxs.every(i=>arr[i].v===arr[idxs[0]].v)) return null;
+  return idxs;
+}
+function takeCards(arr,idxs){
   const cards=idxs.map(i=>arr[i]);
-  if(!cards.every(c=>c.v===cards[0].v)) return;
-  if(!canBeat(cards[0].v)) return;
-  idxs.sort((x,y)=>y-x).forEach(i=>arr.splice(i,1));
-  HS.pile.push(...cards);
-  const isJoker=cards[0].v===15;
-  HS.log=p.name+" legt "+cards.map(cardLabel).join(", ");
-  if(src==="hand"){ while(p.hand.length<3 && HS.deck.length) p.hand.push(HS.deck.shift()); }
-  let burn=false;
-  if(cards[0].v===10){ burn=true; HS.log+=" – 🔥 Stapel brennt ab!"; }
-  else if(HS.pile.length>=4){
-    const n=HS.pile.length;
-    if(HS.pile[n-1].v===HS.pile[n-2].v&&HS.pile[n-2].v===HS.pile[n-3].v&&HS.pile[n-3].v===HS.pile[n-4].v){
-      burn=true; HS.log+=" – ✨ Vier gleiche: Stapel brennt ab!";
-    }
-  }
-  if(isJoker) addFx("joker", p.name);
-  if(burn){ addFx("burn", p.name); burnPile(); }
-  finishCheck(p);
-  stayOrAdvance(p,{burn, joker:isJoker && !p.out});
-  publishState();
+  idxs.slice().sort((x,y)=>y-x).forEach(i=>arr.splice(i,1));
+  return cards;
+}
+function doPlay(p,a,src){
+  if(!turnOf(p) || srcOf(p)!==src) return;
+  const arr=p[src], idxs=pickCards(arr,a.idxs);
+  if(!idxs || !canBeat(arr[idxs[0]].v)) return;
+  layCards(p,takeCards(arr,idxs),src,"legt");
+}
+function doThrow(p,a){
+  const ok=p?throwable(HS,p):[];
+  if(!ok.length || a.lid!==HS.last.id) return;
+  const src=srcOf(p), idxs=pickCards(p[src],a.idxs);
+  if(!idxs || !idxs.every(i=>ok.includes(i))) return;
+  HS.turn=HS.players.indexOf(p);            // Reihenfolge ab dem Werfer neu bestimmen
+  layCards(p,takeCards(p[src],idxs),src,"wirft nach:",true);
 }
 function doBlind(p,a){
   if(!turnOf(p) || srcOf(p)!=="blind" || p.blind[a.i]==null) return;
   const c=p.blind.splice(a.i,1)[0];
-  if(canBeat(c.v)){
-    HS.pile.push(c);
-    HS.log=p.name+" zieht blind "+cardLabel(c)+" – passt!";
-    let burn=false;
-    if(c.v===10){ burn=true; HS.log+=" 🔥 Stapel brennt ab!"; }
-    else if(HS.pile.length>=4){
-      const n=HS.pile.length;
-      if(HS.pile[n-1].v===HS.pile[n-2].v&&HS.pile[n-2].v===HS.pile[n-3].v&&HS.pile[n-3].v===HS.pile[n-4].v){ burn=true; HS.log+=" ✨ Stapel brennt ab!"; }
-    }
-    if(c.v===15) addFx("joker", p.name);
-    if(burn){ addFx("burn", p.name); burnPile(); }
-    finishCheck(p);
-    stayOrAdvance(p,{burn, joker:c.v===15 && !p.out});
-  }else{
-    const jn=HS.pile.filter(x=>x.v===15).length;
-    p.hand.push(...HS.pile.filter(x=>x.v!==15), c); HS.pile=[];
-    HS.log=p.name+" zieht blind "+cardLabel(c)+" – passt nicht! Stapel aufgenommen 😩"+(jn?" (🃏 fliegt aus dem Spiel)":"");
-    advance();
+  if(canBeat(c.v)){ layCards(p,[c],"blind","zieht blind"); return; }
+  const jn=HS.pile.filter(x=>x.v===15).length;
+  takePile(p); p.hand.push(c);
+  HS.log=p.name+" zieht blind "+cardLabel(c)+" – passt nicht! Stapel aufgenommen 😩"+(jn?" (🃏 fliegt aus dem Spiel)":"");
+  advance(); publishState();
+}
+/* Legt Karten auf den Stapel und wertet alles aus: Nachziehen, Abbrennen, Joker, Aussetzen. */
+function layCards(p,cards,src,verb,thrown){
+  const v=cards[0].v, k=cards.length, prev=HS.last;
+  HS.pg=pileGroups(HS);
+  HS.pile.push(...cards);
+  if(thrown) HS.pg[HS.pg.length-1]+=k; else HS.pg.push(k);
+  HS.log=(thrown?"⚡ ":"")+p.name+" "+verb+" "+cards.map(cardLabel).join(", ");
+  if(src==="hand"){ while(p.hand.length<3 && HS.deck.length) p.hand.push(HS.deck.shift()); }
+  const four=HS.pile.length>=4 && HS.pile.slice(-4).every(c=>c.v===v);
+  const burn=v===10 || four;
+  const skip=v===8 && !burn ? k+(thrown?prev.skip||0:0) : 0;
+  const last=HS.last={id:nextMove(), pid:p.id, v, add:k, thrown:!!thrown, skip, skipped:[]};
+  if(v===10) HS.log+=" – 🔥 Stapel brennt ab!";
+  else if(four) HS.log+=" – ✨ Vier gleiche: Stapel brennt ab!";
+  if(v===15) addFx("joker", p.name);
+  if(burn){ last.burned=HS.pile.slice(four?-4:-HS.pg[HS.pg.length-1]); addFx("burn", p.name); burnPile(); }
+  const line=HS.log;
+  finishCheck(p);
+  if(p.out) HS.log=line+" – und ist fertig! 🎉";
+  const sk=stayOrAdvance(p,{burn, joker:v===15 && !p.out, skip});
+  if(skip && sk.length && HS.phase==="play"){
+    last.skipped=sk.map(x=>x.id);
+    HS.log+=" – ⛔ "+sk.map(x=>x.name).join(" und ")+(sk.length>1?" setzen aus":" setzt aus");
+    if(HS.players[HS.turn].id===p.id) HS.log+=", "+p.name+" ist nochmal dran";
   }
   publishState();
+}
+/* Größe der einzelnen Züge auf dem Stapel (von unten nach oben). Alte Spielstände ohne pg: gleiche Karten = ein Zug. */
+function pileGroups(st){
+  const g=st.pg||[];
+  if(g.reduce((a,b)=>a+b,0)===st.pile.length) return g.slice();
+  const r=[]; st.pile.forEach((c,i)=>{ if(i && st.pile[i-1].v===c.v) r[r.length-1]++; else r.push(1); });
+  return r;
 }
 let stateVersion=0;
 function publishState(){
@@ -689,6 +841,7 @@ function goHome(){
   if(room) localStorage.removeItem("kb_host_"+room);
   localStorage.removeItem("kb_last");
   ROOM=null; IS_HOST=false; HS=null; S=null; sel=[]; jokerPicks=[]; swapPickHand=null; renderGame._wasMe=false;
+  renderGame._move=undefined; renderMe._hand=null; renderMe._lid=renderMe._sent=0;
   lastFx=null; fxPend=[]; fxBy="";
   $("turnframe").classList.remove("on"); $("fx").innerHTML="";
   document.querySelectorAll(".ovl").forEach(o=>o.classList.remove("on"));
@@ -715,7 +868,7 @@ let lastFx=null;
 function runFx(st){
   const n=st.fx?st.fx.n:0;
   if(lastFx===null){ lastFx=n; return; }   // beim ersten Zustand nichts nachholen
-  if(n===lastFx) return;
+  if(n===lastFx || !st.fx) return;
   lastFx=n;
   playFx(st.fx.t, false);
 }
@@ -762,44 +915,49 @@ function renderGame(st){
   $("g-code").textContent="🔑 "+ROOM;
   $("g-joker").textContent="🃏 "+(st.jokerOn?"an":"aus");
 
-  /* Gegner */
-  const opps=$("opps"); opps.innerHTML="";
-  st.players.forEach((p,i)=>{
-    if(p.id===ME_ID) return;
-    const d=document.createElement("div");
-    d.className="opp"+(st.phase==="play"&&st.turn===i&&!p.out?" turn":"")+(p.out?" out":"");
-    const nm=document.createElement("div"); nm.className="nm"; nm.textContent=(p.out?"✅ ":"")+p.name; d.appendChild(nm);
-    const cnt=document.createElement("div"); cnt.className="cnt";
-    cnt.textContent="✋ "+p.hand.length+"  🂠 "+p.blind.length+(st.phase==="swap"?(p.ready?" · bereit ✔":" · tauscht…"):"");
-    d.appendChild(cnt);
-    const lbl=document.createElement("div"); lbl.className="cnt";
-    lbl.textContent=p.open.length?"offen:":(p.hand.length||p.blind.length?"keine offenen":"");
-    d.appendChild(lbl);
-    const cs=document.createElement("div"); cs.className="cards";
-    p.open.forEach(c=>cs.appendChild(mkCard(c,"mini")));
-    d.appendChild(cs);
+  const last=st.last||null, skipped=st.phase==="play"&&last&&last.skipped||[];
+  const freshMove=!!last && last.id!==renderGame._move;         // neuer Zug seit dem letzten Zeichnen?
+  const firstDraw=renderGame._move===undefined;
+  const ghost=freshMove && !firstDraw && last.pick && !reduceMotion && $("pilewrap").querySelector(".card") ? pileGhost() : null;
+
+  /* Gegner – in Zugreihenfolge, der Nächste nach mir zuerst */
+  const opps=$("opps"), oScroll=opps.scrollTop; opps.innerHTML="";
+  const mi=Math.max(0,st.players.findIndex(p=>p.id===ME_ID)), N=st.players.length;
+  for(let k=me?1:0;k<N;k++){
+    const i=(mi+k)%N, p=st.players[i], turn=st.phase==="play"&&st.turn===i&&!p.out, skip=skipped.includes(p.id)&&!turn;
+    const d=document.createElement("div"); d.dataset.pid=p.id;
+    d.className="opp"+(turn?" turn":"")+(p.out?" out":"")+(skip?" skip":"");
+    d.innerHTML='<div class="hd"><span class="nm">'+(p.out?"✅ ":"")+esc(p.name)+'</span>'+(p.out?"":'<span class="hc">✋'+p.hand.length+'</span>')+'</div>';
+    if(st.phase==="swap") d.insertAdjacentHTML("beforeend",'<div class="cnt">'+(p.ready?"bereit ✔":"tauscht …")+'</div>');
+    if(!p.out) d.appendChild(slots(p,"mini"));
+    if(skip) d.insertAdjacentHTML("beforeend",'<span class="stop">⛔ setzt aus</span>');
     opps.appendChild(d);
-  });
+  }
+  opps.scrollTop=oScroll;
+  const te=opps.querySelector(".turn");      // bei vielen Spielern: wer dran ist, bleibt im Bild
+  if(te && freshMove){ const a=te.offsetTop-opps.offsetTop; if(a<opps.scrollTop || a+te.offsetHeight>opps.scrollTop+opps.clientHeight) opps.scrollTop=a-4; }
 
   /* Mitte */
   const dw=$("deckwrap"); dw.innerHTML="";
-  if(st.deck.length){ const b=mkCard(null,"mid"); dw.appendChild(b);
-    const c=document.createElement("span"); c.className="pilecnt"; c.textContent=st.deck.length; dw.appendChild(c); }
-  else dw.innerHTML='<span style="font-size:.7rem;color:var(--dim)">Stapel<br>leer</span>';
-  const pw=$("pilewrap"); pw.innerHTML="";
-  const top=st.pile[st.pile.length-1];
-  if(top){ pw.appendChild(mkCard(top,"mid")); const c=document.createElement("span"); c.className="pilecnt"; c.textContent=st.pile.length; pw.appendChild(c); }
-  else { const ph=document.createElement("div"); ph.className="card mid"; ph.style.opacity=".25"; ph.innerHTML='<span class="pip">🔥</span>'; pw.appendChild(ph); }
-  if(st.phase==="play"){
-    const t=effTop(st.pile);
-    const eh=document.createElement("div"); eh.className="effhint";
-    eh.textContent = t.mode==="any" ? "alles erlaubt" : (t.mode==="le" ? "7: drunter legen (≤ 7)" : "≥ "+(t.v<=10?t.v:NAMES[t.v]));
-    pw.appendChild(eh);
+  if(st.deck.length){
+    const b=mkCard(null,"mid"), h=Math.min(5,Math.ceil(st.deck.length/9));   // je voller, desto dicker
+    b.style.boxShadow=Array.from({length:h},(_,i)=>(i+1)+"px "+(i+1)*1.6+"px 0 "+(i%2?"#fdf6e3":"#a8743a")).concat("4px 9px 12px rgba(0,0,0,.4)").join(",");
+    dw.appendChild(b);
+    dw.insertAdjacentHTML("beforeend",'<span class="pilecnt">'+st.deck.length+'</span>');
+  } else dw.innerHTML='<span style="font-size:.7rem;color:var(--dim)">Stapel<br>leer</span>';
+  renderPile(st, freshMove && !firstDraw && !reduceMotion);
+  if(ghost){ const r=seatRect(last.pid); if(r) flyGhost(ghost,r); else ghost.remove(); }
+  if(freshMove && !firstDraw && st.phase==="play"){
+    if(skipped.includes(ME_ID) && st.players[st.turn].id!==ME_ID){ stampFx("⛔ AUSSETZEN!"); vib([160,60,160]); }
+    else if(skipped.length) stampFx("⛔ "+(skipped.length>1?skipped.length+"× ":"")+"Aussetzen!");
+    else if(last.thrown) stampFx("⚡ Nachgeworfen!","t");
   }
+  renderGame._move=last?last.id:(st.phase==="play"||st.phase==="swap"?0:renderGame._move);
   $("log").textContent=st.log||"";
 
   /* Banner */
-  const tb=$("turnbanner"); tb.classList.remove("me");
+  const tb=$("turnbanner"); tb.className="";
+  const thr=throwable(st,me);
   if(st.phase==="swap"){
     tb.textContent = me ? (me.ready?"Warte auf die anderen …":"Tauschphase: Hand ↔ offene Karten") : "Tauschphase läuft";
   } else if(st.phase==="play"){
@@ -808,7 +966,12 @@ function renderGame(st){
       tb.textContent="🃏 "+(jp?jp.name:"?")+" überlegt, Karten zu tauschen …"; }
     else if(tp && tp.id===ME_ID){ tb.textContent="🔥 DU BIST DRAN!"; tb.classList.add("me");
       if(!renderGame._wasMe){ vib([110,60,110,60,170]); } renderGame._wasMe=true; }
-    else { tb.textContent="⏳ "+(tp?tp.name:"?")+" ist dran"; renderGame._wasMe=false; }
+    else {
+      const w=(tp?tp.name:"?")+" ist dran"; renderGame._wasMe=false;
+      if(thr.length){ tb.textContent="⚡ Nachwerfen? Schnell, bevor "+(tp?tp.name:"?")+" legt!"; tb.classList.add("thr"); }
+      else if(skipped.includes(ME_ID)){ tb.textContent="⛔ Du setzt aus – "+w; tb.classList.add("stop"); }
+      else tb.textContent="⏳ "+w;
+    }
   } else { tb.textContent="Spiel beendet"; }
 
   /* grüner Rahmen, solange ich am Zug bin */
@@ -820,56 +983,112 @@ function renderGame(st){
   /* Joker-Overlay */
   if(st.jokerSwap && st.jokerSwap.pid===ME_ID){ openJokerModal(st); } else { $("ovl-joker").classList.remove("on"); jokerPicks=[]; }
 }
+/* Die drei Tischplätze: offene Karte liegt auf der verdeckten. on(kind,i,el) hängt Klicks an. */
+function slots(p,size,on){
+  const box=document.createElement("div"); box.className="slots";
+  for(let i=0;i<Math.max(p.open.length,p.blind.length);i++){
+    const sl=document.createElement("div"); sl.className="slot"+(size==="mid"?" m":"");
+    if(p.blind[i]!=null){ const b=mkCard(null,size); sl.appendChild(b); on && on("blind",i,b); }
+    if(p.open[i]!=null){ const o=mkCard(p.open[i],size+" up"); sl.appendChild(o); on && on("open",i,o); }
+    box.appendChild(sl);
+  }
+  return box;
+}
+/* Ablagestapel: Der letzte Zug liegt groß aufgefächert vorne, die Karten davor schauen dunkler links heraus.
+   Liegt eine 3 (durchsichtig) oben, leuchtet die Karte, die wirklich zählt. */
+function renderPile(st,anim){
+  const pw=$("pilewrap"), rl=$("rule"), last=st.last||null; pw.innerHTML="";
+  const W=pw.clientWidth||226, CW=matchMedia("(max-height:720px)").matches?60:70, n=st.pile.length;
+  const t=effTop(st.pile);
+  rl.style.visibility=st.phase==="play"?"visible":"hidden";
+  rl.className="rule "+t.mode;
+  rl.innerHTML=t.mode==="any" ? "Freie Bahn – <b>alles geht</b>" : t.mode==="le" ? "⬇ <b>7 oder niedriger</b>" : "<b>"+(t.v===14?"Ass":rankName(t.v)+" oder höher")+"</b>";
+  const put=(c,cls,x,y,r,z)=>{ const el=mkCard(c,"pc "+cls); el.style.left=x+"px"; el.style.top=y+"px"; el.style.setProperty("--r",r+"deg"); el.style.zIndex=z; pw.appendChild(el); return el; };
+  if(!n){
+    const b=last&&last.burned;
+    if(b) b.slice(-4).forEach((c,i,a)=>put(c,"burnt",W/2-CW/2+(i-(a.length-1)/2)*26,9,(i-(a.length-1)/2)*7,i));
+    pw.insertAdjacentHTML("beforeend",'<div class="pileempty'+(b?" hot":"")+'">'+(b?"🔥":"")+'</div>');
+    return;
+  }
+  const g=pileGroups(st), k=g[g.length-1], start=n-k, cur=st.pile.slice(start);
+  let eff=n-1; while(eff>=0 && st.pile[eff].v===3) eff--;        // die zählende Karte
+  const maxU=W<210?2:3; let under=[];
+  for(let i=Math.max(0,start-maxU);i<start;i++) under.push(i);
+  if(eff>=0 && eff<start && !under.includes(eff)) under=[eff].concat(under.slice(1));   // Zählkarte immer zeigen
+  const stepU=CW===60?28:31, room=W-CW-under.length*stepU, stepC=k>1?Math.min(32,(room-4)/(k-1)):0;
+  const x0=(W-(under.length*stepU+(k-1)*stepC+CW))/2;
+  under.forEach((idx,j)=>put(st.pile[idx],"under"+(idx===eff?" counts":""),x0+j*stepU,2+j*2,-7+j*3,j));
+  const add=last&&last.v?last.add||k:0, from=anim&&add?seatRect(last.pid):null, pr=pw.getBoundingClientRect();
+  cur.forEach((c,j)=>{
+    const x=x0+under.length*stepU+j*stepC, y=8+j*(k>1?2:0), el=put(c,c.v===3?"glass":"",x,y,k>1?(j-(k-1)/2)*6:2,10+j);
+    if(from && j>=k-add){
+      el.style.setProperty("--fx",(from.left+from.width/2-pr.left-x-CW/2)+"px"); el.style.setProperty("--fy",(from.top+from.height/2-pr.top-y-50)+"px");
+      el.style.animationDelay=(j-(k-add))*70+"ms"; el.classList.add("in");
+    }
+  });
+  pw.insertAdjacentHTML("beforeend",'<span class="pilecnt" style="right:'+Math.max(-4,x0-10)+'px;z-index:20">'+n+'</span>');
+}
+/* Beim Aufnehmen fliegt der Stapel zum Spieler */
+function pileGhost(){
+  const w=$("pilewrap"), r=w.getBoundingClientRect(), g=w.cloneNode(true);
+  g.removeAttribute("id"); g.classList.add("flyaway"); g.style.left=r.left+"px"; g.style.top=r.top+"px";
+  g.querySelectorAll(".in").forEach(e=>e.classList.remove("in"));
+  document.body.appendChild(g); return g;
+}
+function flyGhost(g,to){
+  const r=g.getBoundingClientRect();
+  g.style.transform="translate("+(to.left+to.width/2-r.left-r.width/2)+"px,"+(to.top+to.height/2-r.top-r.height/2)+"px) scale(.35)"; g.style.opacity="0";
+  setTimeout(()=>g.remove(),500);
+}
 function renderMe(st,me){
-  const mt=$("mytable"), mh=$("myhand"), ab=$("actions");
+  const mt=$("mytable"), mh=$("myhand"), ab=$("actions"), hScroll=mh.scrollLeft;
   mt.innerHTML=""; mh.innerHTML=""; ab.innerHTML="";
   if(!me){ mt.innerHTML='<div style="color:var(--dim);font-size:.85rem;padding:10px">Du schaust nur zu 👀</div>'; return; }
   const myTurn = st.phase==="play" && !st.jokerSwap && st.players[st.turn] && st.players[st.turn].id===ME_ID && !me.out;
-  const src = me.hand.length?"hand":(st.deck.length?"hand":(me.open.length?"open":"blind"));
+  const src = srcIn(st,me), thr=throwable(st,me);
+  if(st.phase==="play" && !myTurn) sel=[];
+  /* Nachwerfen erst kurz nach dem Legen scharf schalten, damit ein Doppeltipp nichts auslöst */
+  const lid=thr.length?st.last.id:0;
+  if(lid && renderMe._lid!==lid){ renderMe._lid=lid; renderMe._t=Date.now(); vib(40); }
+  const throwNow=idxs=>{ if(Date.now()-renderMe._t<350 || renderMe._sent===lid) return; renderMe._sent=lid; sendAct({type:"throw", lid, idxs}); };
+  const mark=(el,c,i)=>{
+    if(thr.includes(i)){ el.classList.add("throw"); el.onclick=()=>throwNow([i]); return true; }
+    if(!myTurn) return false;
+    if(sel.includes(i)) el.classList.add("sel"); else if(!beats(c.v,st)) el.classList.add("nogo");
+    el.onclick=()=>toggleSel(i); return true;
+  };
 
   /* offene + verdeckte */
-  const g1=document.createElement("div"); g1.className="grp";
-  g1.innerHTML='<div class="lbl">Offen</div>';
-  const c1=document.createElement("div"); c1.className="cards";
-  me.open.forEach((c,i)=>{
-    const el=mkCard(c,"mid");
-    if(st.phase==="swap" && !me.ready){
-      el.onclick=()=>{ if(swapPickHand!=null){ sendAct({type:"swap",hi:swapPickHand,oi:i}); swapPickHand=null; } else toast("Erst eine Handkarte antippen, dann die offene Karte."); };
-    } else if(myTurn && src==="open"){
-      el.onclick=()=>{ toggleSel(i); };
-      if(sel.includes(i)) el.classList.add("sel");
-    }
-    c1.appendChild(el);
-  });
-  g1.appendChild(c1); mt.appendChild(g1);
-  const g2=document.createElement("div"); g2.className="grp";
-  g2.innerHTML='<div class="lbl">Verdeckt</div>';
-  const c2=document.createElement("div"); c2.className="cards";
-  me.blind.forEach((c,i)=>{
-    const el=mkCard(null,"mid");
-    if(myTurn && src==="blind"){
-      el.style.borderColor="var(--gold)";
+  mt.appendChild(slots(me,"mid",(kind,i,el)=>{
+    if(kind==="open"){
+      if(st.phase==="swap" && !me.ready)
+        el.onclick=()=>{ if(swapPickHand!=null){ sendAct({type:"swap",hi:swapPickHand,oi:i}); swapPickHand=null; } else toast("Erst eine Handkarte antippen, dann die offene Karte."); };
+      else if(src==="open") mark(el,me.open[i],i);
+    }else if(myTurn && src==="blind"){
+      el.style.boxShadow="0 0 0 3px var(--gold)";
       el.onclick=()=>{ if(confirm("Diese verdeckte Karte blind spielen?")) sendAct({type:"playBlind", i}); };
     }
-    c2.appendChild(el);
-  });
-  g2.appendChild(c2); mt.appendChild(g2);
+  }));
 
-  /* Hand */
-  const sorted=me.hand.map((c,i)=>({c,i})).sort((a,b)=>a.c.v-b.c.v);
-  sorted.forEach(({c,i})=>{
-    const el=mkCard(c);
+  /* Hand: ab 6 Karten überlappend, damit möglichst viel auf den Schirm passt */
+  const sorted=me.hand.map((c,i)=>({c,i})).sort((a,b)=>a.c.v-b.c.v||a.c.s-b.c.s);
+  const W=(mh.clientWidth||340)-12, cnt=sorted.length;
+  const probe=mkCard({v:4,s:0}); mh.appendChild(probe); const cw=probe.offsetWidth||60; probe.remove();
+  const gap=cnt>1?Math.max(30-cw,Math.min(7,(W-cnt*cw)/(cnt-1))):0;
+  const before=renderMe._hand||null, seen={};
+  sorted.forEach(({c,i},pos)=>{
+    const el=mkCard(c), key=c.v+"/"+c.s; seen[key]=(seen[key]||0)+1;
+    if(pos) el.style.marginLeft=gap+"px";
+    if(before && st.phase==="play" && seen[key]>(before[key]||0)) el.classList.add("fresh");   // gerade gezogen
     if(st.phase==="swap" && !me.ready){
       if(swapPickHand===i) el.classList.add("sel");
       el.onclick=()=>{ swapPickHand=(swapPickHand===i?null:i); render(S); };
-    } else if(myTurn && src==="hand"){
-      if(sel.includes(i)) el.classList.add("sel");
-      el.onclick=()=>toggleSel(i);
-    } else if(st.phase==="play"){ el.classList.add("disabled"); }
+    } else if(!(src==="hand" && mark(el,c,i)) && st.phase==="play") el.classList.add("disabled");
     mh.appendChild(el);
   });
-  if(!me.hand.length && st.phase==="play"){
-    mh.innerHTML='<div style="color:var(--dim);font-size:.8rem;padding:14px 6px">'+(src==="open"?"Spiele deine offenen Karten!":"Hand leer – "+(src==="blind"?"blind ziehen!":""))+'</div>';
+  renderMe._hand=seen; mh.scrollLeft=hScroll;
+  if(!me.hand.length && st.phase==="play" && !me.out){
+    mh.innerHTML='<div style="color:var(--dim);font-size:.9rem;margin:auto">'+(src==="open"?"Hand leer – spiele deine offenen Karten!":src==="blind"?"Jetzt wird blind gezogen! 🙈":"")+'</div>';
   }
 
   /* Buttons */
@@ -879,12 +1098,17 @@ function renderMe(st,me){
     b.disabled=!!me.ready;
     b.onclick=()=>{ sendAct({type:"ready"}); };
     ab.appendChild(b);
+  } else if(thr.length){
+    const b=document.createElement("button"); b.className="thr";
+    b.textContent="⚡ "+(thr.length>1?thr.length+"× ":"")+rankName(st.last.v)+" nachwerfen";
+    b.onclick=()=>throwNow(thr);
+    ab.appendChild(b);
   } else if(st.phase==="play" && !me.out){
     const bp=document.createElement("button");
-    bp.textContent="Spielen";
     const arr = src==="hand"?me.hand:me.open;
     const ok = myTurn && src!=="blind" && sel.length && sel.every(i=>arr[i]!=null) &&
-               sel.every(i=>arr[i].v===arr[sel[0]].v) && beats(arr[sel[0]]?arr[sel[0]].v:0, st);
+               sel.every(i=>arr[i].v===arr[sel[0]].v) && beats(arr[sel[0]].v, st);
+    bp.textContent=ok?(sel.length>1?sel.length+"× ":"")+rankName(arr[sel[0]].v)+" legen":"Legen";
     bp.disabled=!ok;
     bp.onclick=()=>{ const t=sel.slice(); sel=[]; sendAct({type:src==="hand"?"play":"playOpen", idxs:t}); };
     ab.appendChild(bp);

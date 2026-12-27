@@ -17,6 +17,9 @@ Alte Knäckebrot-Links mit Parametern (z. B. die VAMOS-Einbettung `?vamos=1&name
 - Einer tippt „Neues Spiel starten" und teilt den 5-stelligen Code
 - Die anderen geben den Code ein und treten bei
 - Tutorial über den ❓-Button, Joker-Option in der Lobby
+- **8 = aussetzen:** Jede 8 überspringt einen Mitspieler, zwei 8er zwei. Sind alle anderen übersprungen (z. B. zu zweit), ist man nochmal dran
+- **Nachwerfen:** Wer gelegt hat, darf gleiche Karten hinterherwerfen, solange der nächste Spieler noch nichts gemacht hat – auch frisch nachgezogene. Passende Karten leuchten blau
+- Auf dem Stapel liegt der letzte Zug aufgefächert vorne, die Karten davor schauen dunkler heraus. Eine 3 ist durchsichtig, die Karte, die zählt, hat dann einen goldenen Rand
 
 ## Niveaulimbo
 
